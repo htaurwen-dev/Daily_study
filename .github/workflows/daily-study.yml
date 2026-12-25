@@ -13,7 +13,9 @@ on:
 
 permissions:
   contents: write
-
+  pages: write
+  id-token: write
+  
 jobs:
   study:
     runs-on: ubuntu-latest
