@@ -1,7 +1,17 @@
 {
-  "subject": "[每日英日文] 2026-12-25｜3 句精選｜Daily Life & Work",
-  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=511a378931",
+  "subject": "[每日英日文] 2026-12-25｜6 句精選｜Daily Life & Work",
+  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=fb823bd357",
   "items": [
+    {
+      "slot": 1,
+      "total_slots": 3,
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=fb823bd357",
+      "jp_sentence": "今日の仕事が終わった後、クリスマスケーキを買いにデパートへ行く予定です。",
+      "jp_reading": "きょうのしごとがおわったあと、クリスマスケーキをかいにデパートへいくよていです。",
+      "en_sentence": "After finishing work today, I plan to go to the department store to buy a Christmas cake.",
+      "zh_translation": "今天的工作結束後，我打算去百貨公司買聖誕蛋糕。",
+      "nuance_note": "這句話描述了工作與個人生活的平衡，適合在節慶期間表達下班後的行程安排。使用「予定です」表現出既定的規劃感。"
+    },
     {
       "slot": 1,
       "total_slots": 3,
@@ -15,12 +25,32 @@
     {
       "slot": 2,
       "total_slots": 3,
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=635049a698",
+      "jp_sentence": "資料を先に共有しておきますね。",
+      "jp_reading": "しりょうをさきにきょうゆうしておきますね。",
+      "en_sentence": "I'll share the deck ahead of time so you can review it.",
+      "zh_translation": "我先把簡報分享給你，方便你先看過。",
+      "nuance_note": "「〜ておく」強調事先準備，對應 ahead of time。"
+    },
+    {
+      "slot": 2,
+      "total_slots": 3,
       "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f29f686aca",
       "jp_sentence": "今日は同僚に「メリークリスマス」と言いながら、小さなプレゼントを渡すつもりです。",
       "jp_reading": "きょうは どうりょうに 「メリークリスマス」と いいながら、ちいさな プレゼントを わたす つもりです。",
       "en_sentence": "Today, I plan to give small gifts to my colleagues while wishing them a Merry Christmas.",
       "zh_translation": "今天我打算一邊跟同事說「聖誕快樂」，一邊送他們小禮物。",
       "nuance_note": "這句話描述了在職場環境中結合社交問候與實際行動的情境，使用了 N4 級別的核心語法「ながら」和「つもり」。"
+    },
+    {
+      "slot": 3,
+      "total_slots": 3,
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=0dc8225344",
+      "jp_sentence": "明日からは冬休みなので、今日中にデスクを片付けなければなりません。",
+      "jp_reading": "あしたからはふゆやすみなので、きょうじゅうにデスクをかたづけなければなりません。",
+      "en_sentence": "Since winter break starts tomorrow, I must tidy up my desk by the end of today.",
+      "zh_translation": "因為明天開始放寒假，所以我必須在今天之內把辦公桌整理乾淨。",
+      "nuance_note": "這句話描述了在長假開始前處理剩餘工作的典型職場情境。使用「〜なければなりません」表達了一種強烈的責任感或義務。"
     },
     {
       "slot": 3,

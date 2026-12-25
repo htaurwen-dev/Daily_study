@@ -1,5 +1,163 @@
 [
   {
+    "id": "0dc8225344",
+    "date": "2026-12-25",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 2,
+    "next_review_date": "2027-01-01",
+    "jp_sentence": "明日からは冬休みなので、今日中にデスクを片付けなければなりません。",
+    "jp_reading": "あしたからはふゆやすみなので、きょうじゅうにデスクをかたづけなければなりません。",
+    "en_sentence": "Since winter break starts tomorrow, I must tidy up my desk by the end of today.",
+    "en_ipa": "/sɪns ˈwɪntər breɪk stɑːrts təˈmɔːroʊ, aɪ mʌst ˈtaɪdi ʌp maɪ dɛsk baɪ ði ɛnd əv təˈdeɪ./",
+    "zh_translation": "因為明天開始放寒假，所以我必須在今天之內把辦公桌整理乾淨。",
+    "nuance_note": "這句話描述了在長假開始前處理剩餘工作的典型職場情境。使用「〜なければなりません」表達了一種強烈的責任感或義務。",
+    "grammar_notes": [
+      "「〜ので」：表示原因或理由，相較於「〜から」顯得更禮貌且客觀。",
+      "「〜中に（じゅうに）」：接在時間名詞後，表示「在該期間結束之前」。",
+      "「〜なければなりません」：表示必須做某事，是 N4 必備的義務表達句型。"
+    ],
+    "vocabulary": [
+      {
+        "term": "明日",
+        "reading": "あした",
+        "meaning": "明天"
+      },
+      {
+        "term": "冬休み",
+        "reading": "ふゆやすみ",
+        "meaning": "寒假 / 冬季假期"
+      },
+      {
+        "term": "今日中",
+        "reading": "きょうじゅう",
+        "meaning": "今天之內"
+      },
+      {
+        "term": "デスク",
+        "reading": "ですく",
+        "meaning": "書桌 / 辦公桌"
+      },
+      {
+        "term": "片付ける",
+        "reading": "かたづける",
+        "meaning": "整理 / 收拾"
+      }
+    ],
+    "quiz": {
+      "question": "「今日中（きょうじゅう）」的正確意思是什麼？",
+      "options": [
+        "今天下午",
+        "今天之內",
+        "今天以前",
+        "從今天開始"
+      ],
+      "answer_index": 1,
+      "explanation": "「名詞 + 中（じゅう）」用在時間詞後，表示「在該段時間範圍之內」。因此「今日中」即為「今天之內」。"
+    }
+  },
+  {
+    "id": "635049a698",
+    "date": "2026-12-25",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 2,
+    "next_review_date": "2027-01-01",
+    "jp_sentence": "資料を先に共有しておきますね。",
+    "jp_reading": "しりょうをさきにきょうゆうしておきますね。",
+    "en_sentence": "I'll share the deck ahead of time so you can review it.",
+    "en_ipa": "/aɪl ʃɛər ðə dɛk əˈhɛd əv taɪm soʊ juː kæn rɪˈvjuː ɪt/",
+    "zh_translation": "我先把簡報分享給你，方便你先看過。",
+    "nuance_note": "「〜ておく」強調事先準備，對應 ahead of time。",
+    "grammar_notes": [
+      "第 2/3 句重點：依情境搭配對應語氣與助詞。"
+    ],
+    "vocabulary": [
+      {
+        "term": "確認",
+        "reading": "かくにん",
+        "meaning": "確認"
+      },
+      {
+        "term": "double-check",
+        "reading": "/ˌdʌbəl ˈtʃɛk/",
+        "meaning": "再三核對"
+      }
+    ],
+    "quiz": {
+      "question": "第 2 句「資料を先に共有しておきますね。」最貼近哪種語氣？",
+      "options": [
+        "A. 語氣生硬且已確定",
+        "B. 貼近情境的推測或確認",
+        "C. 拒絕合作",
+        "D. 已經取消"
+      ],
+      "answer_index": 1,
+      "explanation": "依例句語氣選擇最符合脈絡的選項。"
+    }
+  },
+  {
+    "id": "fb823bd357",
+    "date": "2026-12-25",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 2,
+    "next_review_date": "2027-01-01",
+    "jp_sentence": "今日の仕事が終わった後、クリスマスケーキを買いにデパートへ行く予定です。",
+    "jp_reading": "きょうのしごとがおわったあと、クリスマスケーキをかいにデパートへいくよていです。",
+    "en_sentence": "After finishing work today, I plan to go to the department store to buy a Christmas cake.",
+    "en_ipa": "/ˈæftər ˈfɪnɪʃɪŋ wɜrk təˈdeɪ, aɪ plæn tu ɡoʊ tu ðə dɪˈpɑrtmənt stɔr tu baɪ ə ˈkrɪsməs keɪk./",
+    "zh_translation": "今天的工作結束後，我打算去百貨公司買聖誕蛋糕。",
+    "nuance_note": "這句話描述了工作與個人生活的平衡，適合在節慶期間表達下班後的行程安排。使用「予定です」表現出既定的規劃感。",
+    "grammar_notes": [
+      "「〜た後（で）」：表示在某個動作或事情結束之後。",
+      "「V（ます形）＋に＋移動動詞」：表示移動的目的，例如「買いに行く」（去買）。",
+      "「〜予定です」：接在動詞辭書形之後，表示預定的計畫或行程。"
+    ],
+    "vocabulary": [
+      {
+        "term": "仕事",
+        "reading": "しごと",
+        "meaning": "工作"
+      },
+      {
+        "term": "終わる",
+        "reading": "おわる",
+        "meaning": "結束"
+      },
+      {
+        "term": "買いに",
+        "reading": "かいに",
+        "meaning": "去買（目的）"
+      },
+      {
+        "term": "予定",
+        "reading": "よてい",
+        "meaning": "計畫、預定"
+      }
+    ],
+    "quiz": {
+      "question": "請選擇正確的助詞來表示目的：ケーキを買い（　）行きます。",
+      "options": [
+        "で",
+        "に",
+        "を",
+        "が"
+      ],
+      "answer_index": 1,
+      "explanation": "在日文中，表示「去做的目的」時，會使用「動詞ます形 + に + 行く」。因此「買いに行きます」是正確的用法。"
+    }
+  },
+  {
     "id": "676a3a471e",
     "date": "2026-12-25",
     "slot": 3,
