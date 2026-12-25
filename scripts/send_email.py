@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Send daily EN/JP study digest via Resend API."""
+"""Send daily EN/JP study digest (supports multi-sentence items) via Resend API."""
 import json
 import os
 import urllib.request
@@ -17,21 +17,34 @@ def main() -> None:
         return
 
     payload = json.loads(LATEST_PATH.read_text(encoding="utf-8"))
-    cta = (
-        f'<p><a href="{payload["lesson_url"]}" style="display:inline-block;padding:12px 18px;'
-        f'background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;">開啟網頁作答與朗讀</a></p>'
-        if payload.get("lesson_url")
-        else ""
-    )
+    items = payload.get("items") or [payload]
+
+    blocks = []
+    for idx, item in enumerate(items, start=1):
+        cta = (
+            f'<p><a href="{item["lesson_url"]}" style="display:inline-block;padding:8px 14px;'
+            f'background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;font-size:14px;">開啟第 {idx} 句作答與朗讀</a></p>'
+            if item.get("lesson_url")
+            else ""
+        )
+        blocks.append(
+            f"""
+            <div style="border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:14px;">
+              <div style="font-size:13px;color:#64748b;">第 {idx} 句</div>
+              <p style="font-size:20px;font-weight:700;margin:6px 0 2px;">{item["jp_sentence"]}</p>
+              <p style="color:#555;margin:0 0 8px;">{item.get("jp_reading", "")}</p>
+              <p style="font-size:17px;color:#1e3a8a;margin:0 0 6px;">{item["en_sentence"]}</p>
+              <p style="margin:4px 0;"><strong>中文：</strong>{item["zh_translation"]}</p>
+              <p style="margin:4px 0;"><strong>語感對照：</strong>{item.get("nuance_note", "")}</p>
+              {cta}
+            </div>
+            """
+        )
+
     html = f"""
-    <div style="font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;max-width:600px;margin:0 auto;">
+    <div style="font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;max-width:640px;margin:0 auto;">
       <h2>{payload["subject"]}</h2>
-      <p style="font-size:20px;font-weight:700;">{payload["jp_sentence"]}</p>
-      <p style="color:#555;">{payload.get("jp_reading", "")}</p>
-      <p style="font-size:17px;color:#1e3a8a;">{payload["en_sentence"]}</p>
-      <p><strong>中文：</strong>{payload["zh_translation"]}</p>
-      <p><strong>語感對照：</strong>{payload.get("nuance_note", "")}</p>
-      {cta}
+      {''.join(blocks)}
     </div>
     """
     req = urllib.request.Request(

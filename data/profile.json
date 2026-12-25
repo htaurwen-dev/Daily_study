@@ -4,6 +4,6 @@
   "current_topic": "Daily Life & Work",
   "tier_mode": "FREE",
   "pause_if_pending": true,
-  "history_limit": 60
+  "history_limit": 60,
   "lessons_per_day": 3
 }

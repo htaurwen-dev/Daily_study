@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Generate daily EN/JP study lesson with SRS, Saturday review, and static HTML pages."""
+"""Generate daily EN/JP study lessons (default 3/day) with SRS, Saturday review, and static HTML pages."""
 import datetime
 import hashlib
 import json
 import os
 import re
-import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -89,54 +88,62 @@ def call_gemini(api_key: str, prompt: str) -> dict:
     raise RuntimeError(f"All Gemini models failed: {last_err}")
 
 
-def fallback_lesson(date_str: str, is_saturday: bool, profile: dict) -> dict:
+def fallback_lesson(date_str: str, slot: int, total_slots: int, is_saturday: bool, profile: dict) -> dict:
+    samples = [
+        (
+            "今日の会議は少し長くなりそうです。",
+            "きょうのかいぎはすこしながくなりそうです。",
+            "Today's meeting looks like it might run a bit long.",
+            "/təˈdeɪz ˈmiːtɪŋ lʊks laɪk ɪt maɪt rʌn ə bɪt lɔːŋ/",
+            "今天的會議看起來可能會拖得有點久。",
+            "「〜そうです（樣態）」對應英文 looks like it might...，都保留推測語氣。",
+        ),
+        (
+            "資料を先に共有しておきますね。",
+            "しりょうをさきにきょうゆうしておきますね。",
+            "I'll share the deck ahead of time so you can review it.",
+            "/aɪl ʃɛər ðə dɛk əˈhɛd əv taɪm soʊ juː kæn rɪˈvjuː ɪt/",
+            "我先把簡報分享給你，方便你先看過。",
+            "「〜ておく」強調事先準備，對應 ahead of time。",
+        ),
+        (
+            "念のため、締切を確認させてください。",
+            "ねんのため、しめきりをかくにんさせてください。",
+            "Just to be safe, could I double-check the deadline?",
+            "/dʒʌst tuː bi seɪf kʊd aɪ ˈdʌbəl tʃɛk ðə ˈdɛdˌlaɪn/",
+            "為了保險起見，讓我再確認一下截止時間。",
+            "「念のため」對應口語 Just to be safe / Just in case。",
+        ),
+    ]
+    jp, reading, en, ipa, zh, nuance = samples[(slot - 1) % len(samples)]
     return {
-        "id": hashlib.sha1(date_str.encode()).hexdigest()[:10],
-        "date": date_str,
-        "topic": profile.get("current_topic", "Daily Life & Work"),
+        "slot": slot,
+        "total_slots": total_slots,
         "is_saturday_review": is_saturday,
-        "status": "Pending",
-        "review_count": 0,
-        "next_review_date": date_str,
-        "jp_sentence": "今日の会議は少し長くなりそうです。",
-        "jp_reading": "きょうのかいぎはすこしながくなりそうです。",
-        "en_sentence": "Today's meeting looks like it might run a bit long.",
-        "en_ipa": "/təˈdeɪz ˈmiːtɪŋ lʊks laɪk ɪt maɪt rʌn ə bɪt lɔːŋ/",
-        "zh_translation": "今天的會議看起來可能會拖得有點久。",
-        "nuance_note": "「〜そうです（樣態）」對應英文 looks like it might...，都保留推測語氣。",
+        "jp_sentence": jp,
+        "jp_reading": reading,
+        "en_sentence": en,
+        "en_ipa": ipa,
+        "zh_translation": zh,
+        "nuance_note": nuance,
         "grammar_notes": [
-            "形容詞去い＋そうです：表示外觀或情勢判斷的「看起來好像要……」",
-            "run long：口語中指會議或活動超時、拖長"
+            f"第 {slot}/{total_slots} 句重點：依情境搭配對應語氣與助詞。"
         ],
         "vocabulary": [
-            {"term": "会議（かいぎ）", "meaning": "會議"},
-            {"term": "run a bit long", "meaning": "稍微超時"}
+            {"term": "確認（かくにん）", "meaning": "確認"},
+            {"term": "double-check", "meaning": "再三核對"},
         ],
         "quiz": {
-            "question": "「今日の会議は長くなりそうです」最貼近哪種語氣？",
+            "question": f"第 {slot} 句「{jp}」最貼近哪種語氣？",
             "options": [
-                "A. 已經確定會開三小時",
-                "B. 依目前狀況推測可能會超時",
-                "C. 會議已經取消了",
-                "D. 請大家準時提早離開"
+                "A. 語氣生硬且已確定",
+                "B. 貼近情境的推測或確認",
+                "C. 拒絕合作",
+                "D. 已經取消",
             ],
             "answer_index": 1,
-            "explanation": "樣態助動詞「そうです」表示根據眼前線索做的推測。"
+            "explanation": "依例句語氣選擇最符合脈絡的選項。",
         },
-        "saturday_questions": [
-            {
-                "type": "grammar",
-                "question": "本週複習：哪個表達最適合用來委婉說「可能有點晚」？",
-                "options": ["A. 絶対遅れる", "B. 遅れそうです", "C. 遅れたはずがない", "D. 遅れなさい"],
-                "answer_index": 1
-            },
-            {
-                "type": "vocab",
-                "question": "本週複習：'run a bit long' 在職場最常指？",
-                "options": ["A. 跑得很快", "B. 會議超時", "C. 路程很遠", "D. 專案延期"],
-                "answer_index": 1
-            }
-        ] if is_saturday else []
     }
 
 
@@ -175,19 +182,20 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
     .btn {{ display:block; width:100%; text-align:left; padding:14px 16px; margin:8px 0; border:1px solid #cbd5e1; border-radius:12px; background:#fff; font-size:16px; cursor:pointer; }}
     .btn:hover {{ border-color:var(--accent); background:#eff6ff; }}
     .btn-row {{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }}
-    .pill-btn {{ padding:8px 14px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer; font-size:14px; }}
+    .pill-btn {{ padding:8px 14px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer; font-size:14px; text-decoration:none; color:var(--ink); }}
+    .pill-btn.active {{ background:var(--accent); color:#fff; border-color:var(--accent); }}
     .feedback {{ margin-top:12px; padding:12px 14px; border-radius:12px; font-weight:600; }}
     .ok {{ background:#dcfce7; color:var(--ok); }}
     .bad {{ background:#fee2e2; color:var(--bad); }}
     .history-item {{ border-top:1px solid #e2e8f0; padding:12px 0; font-size:14px; }}
-    code {{ background:#f1f5f9; padding:2px 6px; border-radius:6px; }}
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
-      <h1 style="margin:0 0 6px;">英日文每日一句</h1>
+      <h1 style="margin:0 0 6px;">英日文每日學習</h1>
       <div class="meta" id="meta"></div>
+      <div class="btn-row" id="day-tabs"></div>
       <div class="btn-row">
         <button class="pill-btn" onclick="speak('ja-JP', 1.0)">🇯🇵 日語正常</button>
         <button class="pill-btn" onclick="speak('ja-JP', 0.6)">🇯🇵 日語慢速</button>
@@ -228,6 +236,7 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
     function render() {{
       const lesson = currentLesson();
       const meta = document.getElementById("meta");
+      const tabs = document.getElementById("day-tabs");
       const lCard = document.getElementById("lesson-card");
       const qCard = document.getElementById("quiz-card");
       const hist = document.getElementById("history");
@@ -237,8 +246,17 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
         return;
       }}
 
+      const sameDay = STATE.lessons
+        .filter(x => x.date === lesson.date)
+        .sort((a, b) => (a.slot || 1) - (b.slot || 1));
+      tabs.innerHTML = sameDay.map(item => {{
+        const active = item.id === lesson.id ? "active" : "";
+        return `<a class="pill-btn ${{active}}" href="?lesson=${{item.id}}">第 ${{item.slot || 1}} / ${{item.total_slots || sameDay.length}} 句</a>`;
+      }}).join("");
+
       meta.innerHTML = `
         <span>日期：<strong>${{lesson.date}}</strong></span>
+        <span>句數：<strong>${{lesson.slot || 1}} / ${{lesson.total_slots || 1}}</strong></span>
         <span>主題：<strong>${{lesson.topic}}</strong></span>
         <span>程度：${{STATE.profile.jp_level}} / ${{STATE.profile.en_level}}</span>
         <span>SRS：${{lesson.next_review_date}}</span>
@@ -275,7 +293,7 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
       hist.innerHTML = STATE.lessons.map(item => {{
         const ans = answers[item.id];
         const badge = ans === undefined ? "未作答" : (ans === item.quiz?.answer_index ? "✓ 已答對" : "✕ 需複習");
-        return `<div class="history-item"><a href="?lesson=${{item.id}}"><strong>${{item.date}}</strong></a> — ${{item.jp_sentence}} <span style="float:right;">${{badge}}</span></div>`;
+        return `<div class="history-item"><a href="?lesson=${{item.id}}"><strong>${{item.date}} (#${{item.slot || 1}})</strong></a> — ${{item.jp_sentence}} <span style="float:right;">${{badge}}</span></div>`;
       }}).join("");
     }}
 
@@ -302,71 +320,94 @@ def main() -> None:
 
     profile = load_json(DATA_DIR / "profile.json", {})
     lessons = load_json(DATA_DIR / "lessons.json", [])
+    lessons_per_day = max(1, int(profile.get("lessons_per_day", 3)))
     force_send = os.environ.get("FORCE_SEND", "false").lower() == "true"
     pause_if_pending = bool(profile.get("pause_if_pending", True))
 
-    has_pending = bool(lessons) and lessons[0].get("status") == "Pending"
-    already_today = bool(lessons) and lessons[0].get("date") == today_str
+    today_lessons = [x for x in lessons if x.get("date") == today_str]
+    previous_lessons = [x for x in lessons if x.get("date") != today_str]
+    prev_has_pending = bool(previous_lessons) and previous_lessons[0].get("status") == "Pending"
 
     skipped = False
-    if already_today and not force_send:
+    if len(today_lessons) >= lessons_per_day and not force_send:
         skipped = True
-    elif has_pending and pause_if_pending and not force_send:
+    elif prev_has_pending and pause_if_pending and not force_send:
         skipped = True
     else:
         api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-        if api_key:
-            prompt = (
-                f"Generate today's EN/JP study lesson as strict JSON for date {today_str}, "
-                f"JP level {profile.get('jp_level', 'N4')}, EN level {profile.get('en_level', 'B1')}, "
-                f"topic {profile.get('current_topic', 'Daily Life & Work')}, is_saturday_review={is_saturday}. "
-                "Keys: jp_sentence, jp_reading, en_sentence, en_ipa, zh_translation, nuance_note, "
-                "grammar_notes (array of strings), vocabulary (array of {term, meaning}), "
-                "quiz ({question, options: array of 4 strings, answer_index: 0..3, explanation}). "
-                "Use Traditional Chinese (zh-Hant) for explanations."
-            )
-            try:
-                gen = call_gemini(api_key, prompt)
-            except Exception:
-                gen = fallback_lesson(today_str, is_saturday, profile)
-        else:
-            gen = fallback_lesson(today_str, is_saturday, profile)
+        existing_jps = [x.get("jp_sentence", "") for x in lessons[:15] if x.get("jp_sentence")]
+        new_items = []
+        for slot in range(1, lessons_per_day + 1):
+            if api_key:
+                prompt = (
+                    f"Generate EN/JP study lesson #{slot} of {lessons_per_day} as strict JSON for date {today_str}, "
+                    f"JP level {profile.get('jp_level', 'N4')}, EN level {profile.get('en_level', 'B1')}, "
+                    f"topic {profile.get('current_topic', 'Daily Life & Work')}, is_saturday_review={is_saturday}. "
+                    f"Avoid repeating these recent JP sentences: {existing_jps}. "
+                    "Keys: jp_sentence, jp_reading, en_sentence, en_ipa, zh_translation, nuance_note, "
+                    "grammar_notes (array of strings), vocabulary (array of {term, meaning}), "
+                    "quiz ({question, options: array of 4 strings, answer_index: 0..3, explanation}). "
+                    "Use Traditional Chinese (zh-Hant) for explanations."
+                )
+                try:
+                    gen = call_gemini(api_key, prompt)
+                except Exception:
+                    gen = fallback_lesson(today_str, slot, lessons_per_day, is_saturday, profile)
+            else:
+                gen = fallback_lesson(today_str, slot, lessons_per_day, is_saturday, profile)
 
-        prev_count = lessons[0].get("review_count", 0) if lessons else 0
-        new_count, next_date = next_srs_date(now.date(), prev_count, is_correct=True)
-        lesson = {
-            "id": hashlib.sha1(f"{today_str}-{len(lessons)}".encode()).hexdigest()[:10],
-            "date": today_str,
-            "topic": profile.get("current_topic", "Daily Life & Work"),
-            "is_saturday_review": is_saturday,
-            "status": "Pending",
-            "review_count": new_count,
-            "next_review_date": next_date,
-            **gen,
-        }
-        lessons.insert(0, lesson)
+            prev_count = lessons[0].get("review_count", 0) if lessons else 0
+            new_count, next_date = next_srs_date(now.date(), prev_count, is_correct=True)
+            item = {
+                "id": hashlib.sha1(f"{today_str}-{slot}-{len(lessons)}".encode()).hexdigest()[:10],
+                "date": today_str,
+                "slot": slot,
+                "total_slots": lessons_per_day,
+                "topic": profile.get("current_topic", "Daily Life & Work"),
+                "is_saturday_review": is_saturday,
+                "status": "Pending",
+                "review_count": new_count,
+                "next_review_date": next_date,
+                **gen,
+            }
+            new_items.append(item)
+            existing_jps.append(item.get("jp_sentence", ""))
+
+        # Keep slot 1 at the front when sorted by date desc, slot asc
+        lessons = list(reversed(new_items)) + lessons
         limit = int(profile.get("history_limit", 60))
         lessons = lessons[:limit]
         save_json(DATA_DIR / "lessons.json", lessons)
 
+    lessons.sort(key=lambda x: (x.get("date", ""), -(x.get("slot", 1))), reverse=True)
     site_url = os.environ.get("SITE_URL", "").strip()
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / "index.html").write_text(build_html(profile, lessons, site_url), encoding="utf-8")
 
-    latest_file = DATA_DIR / "latest_email.json"
-    if lessons:
-        latest = lessons[0]
-        lesson_url = f"{site_url.rstrip('/')}?lesson={latest['id']}" if site_url else ""
-        save_json(
-            latest_file,
+    latest_day = [x for x in lessons if x.get("date") == today_str] or lessons[:lessons_per_day]
+    latest_day.sort(key=lambda x: x.get("slot", 1))
+    if latest_day:
+        base = site_url.rstrip("/")
+        items_payload = [
             {
-                "subject": f"[每日英日文] {latest['date']}｜{latest['topic']}",
-                "lesson_url": lesson_url,
-                "jp_sentence": latest["jp_sentence"],
-                "jp_reading": latest.get("jp_reading", ""),
-                "en_sentence": latest["en_sentence"],
-                "zh_translation": latest["zh_translation"],
-                "nuance_note": latest.get("nuance_note", ""),
+                "slot": x.get("slot", i + 1),
+                "total_slots": x.get("total_slots", len(latest_day)),
+                "lesson_url": f"{base}?lesson={x['id']}" if base else "",
+                "jp_sentence": x["jp_sentence"],
+                "jp_reading": x.get("jp_reading", ""),
+                "en_sentence": x["en_sentence"],
+                "zh_translation": x["zh_translation"],
+                "nuance_note": x.get("nuance_note", ""),
+            }
+            for i, x in enumerate(latest_day)
+        ]
+        first = latest_day[0]
+        save_json(
+            DATA_DIR / "latest_email.json",
+            {
+                "subject": f"[每日英日文] {first['date']}｜{len(items_payload)} 句精選｜{first['topic']}",
+                "lesson_url": items_payload[0]["lesson_url"],
+                "items": items_payload,
             },
         )
 
