@@ -130,8 +130,8 @@ def fallback_lesson(date_str: str, slot: int, total_slots: int, is_saturday: boo
             f"第 {slot}/{total_slots} 句重點：依情境搭配對應語氣與助詞。"
         ],
         "vocabulary": [
-            {"term": "確認（かくにん）", "meaning": "確認"},
-            {"term": "double-check", "meaning": "再三核對"},
+            {"term": "確認", "reading": "かくにん", "meaning": "確認"},
+            {"term": "double-check", "reading": "/ˌdʌbəl ˈtʃɛk/", "meaning": "再三核對"},
         ],
         "quiz": {
             "question": f"第 {slot} 句「{jp}」最貼近哪種語氣？",
@@ -222,15 +222,20 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
       return STATE.lessons.find(x => x.id === id) || STATE.lessons[0];
     }}
 
-    function speak(lang, rate) {{
-      const lesson = currentLesson();
-      if (!lesson || !("speechSynthesis" in window)) return;
-      const text = lang.startsWith("ja") ? lesson.jp_sentence : lesson.en_sentence;
+    function speakText(text, lang, rate = 0.95) {{
+      if (!text || !("speechSynthesis" in window)) return;
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang;
       u.rate = rate;
       speechSynthesis.cancel();
       speechSynthesis.speak(u);
+    }}
+
+    function speak(lang, rate) {{
+      const lesson = currentLesson();
+      if (!lesson) return;
+      const text = lang.startsWith("ja") ? lesson.jp_sentence : lesson.en_sentence;
+      speakText(text, lang, rate);
     }}
 
     function render() {{
@@ -262,7 +267,15 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
         <span>SRS：${{lesson.next_review_date}}</span>
       `;
 
-      const vocabHtml = (lesson.vocabulary || []).map(v => `<li><strong>${{v.term}}</strong> — ${{v.meaning}}</li>`).join("");
+      const vocabHtml = (lesson.vocabulary || []).map(v => {{
+        const term = v.term || "";
+        const reading = v.reading ? ` <span style="color:#5b677d;font-size:13px;">[${{v.reading}}]</span>` : "";
+        const isJp = /[\u3040-\u30ff\u4e00-\u9fff]/.test(term);
+        const lang = isJp ? "ja-JP" : "en-US";
+        const speakTarget = (isJp && v.reading) ? v.reading : term;
+        const safeText = encodeURIComponent(speakTarget);
+        return `<li style="margin:6px 0;"><strong>${{term}}</strong>${{reading}} — ${{v.meaning || ""}} <button type="button" class="pill-btn" style="padding:2px 8px;font-size:12px;margin-left:6px;" onclick="speakText(decodeURIComponent('${{safeText}}'), '${{lang}}', ${{isJp ? 0.85 : 0.95}})">🔊</button></li>`;
+      }}).join("");
       const gramHtml = (lesson.grammar_notes || []).map(g => `<li>${{g}}</li>`).join("");
       lCard.innerHTML = `
         <div class="jp">${{lesson.jp_sentence}}</div>
@@ -345,7 +358,7 @@ def main() -> None:
                     f"topic {profile.get('current_topic', 'Daily Life & Work')}, is_saturday_review={is_saturday}. "
                     f"Avoid repeating these recent JP sentences: {existing_jps}. "
                     "Keys: jp_sentence, jp_reading, en_sentence, en_ipa, zh_translation, nuance_note, "
-                    "grammar_notes (array of strings), vocabulary (array of {term, meaning}), "
+                    "grammar_notes (array of strings), vocabulary (array of {term, reading, meaning}), "
                     "quiz ({question, options: array of 4 strings, answer_index: 0..3, explanation}). "
                     "Use Traditional Chinese (zh-Hant) for explanations."
                 )
