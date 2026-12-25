@@ -44,13 +44,14 @@ jobs:
           fi
 
       - name: Send daily email via Resend (optional)
-        if: secrets.RESEND_API_KEY != '' && secrets.RECIPIENT_EMAIL != '' && env.LESSON_SKIPPED != 'true'
+        if: env.RESEND_API_KEY != '' && env.RECIPIENT_EMAIL != '' && env.LESSON_SKIPPED != 'true'
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          LESSON_SKIPPED: ${{ env.LESSON_SKIPPED }}
         run: python3 scripts/send_email.py
-
+     
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
