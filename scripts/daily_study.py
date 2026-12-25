@@ -58,7 +58,7 @@ def detect_gemini_models(api_key: str) -> list[str]:
         return ["gemini-2.5-flash", "gemini-2.0-flash"]
 
 
-def call_gemini(api_key: str, prompt: str) -> dict:
+def call_gemini(api_key: str, prompt: str):
     models = detect_gemini_models(api_key)
     last_err = None
     for model in models:
@@ -351,6 +351,10 @@ def main() -> None:
                 )
                 try:
                     gen = call_gemini(api_key, prompt)
+                    if isinstance(gen, list) and gen and isinstance(gen[0], dict):
+                        gen = gen[0]
+                    if not isinstance(gen, dict):
+                        raise ValueError("Gemini output is not a JSON object")
                 except Exception:
                     gen = fallback_lesson(today_str, slot, lessons_per_day, is_saturday, profile)
             else:
@@ -373,7 +377,6 @@ def main() -> None:
             new_items.append(item)
             existing_jps.append(item.get("jp_sentence", ""))
 
-        # Keep slot 1 at the front when sorted by date desc, slot asc
         lessons = list(reversed(new_items)) + lessons
         limit = int(profile.get("history_limit", 60))
         lessons = lessons[:limit]
