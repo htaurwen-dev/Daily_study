@@ -1,5 +1,180 @@
 [
   {
+    "id": "94bcf2053e",
+    "date": "2026-12-26",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": true,
+    "status": "Pending",
+    "review_count": 2,
+    "next_review_date": "2027-01-02",
+    "jp_sentence": "毎晩、十時に寝ます。",
+    "jp_reading": "まいばん、じゅうじにねます。",
+    "en_sentence": "I sleep at ten every night.",
+    "en_ipa": "/aɪ sliːp æt tɛn ˈɛvri naɪt/",
+    "zh_translation": "我每天晚上十點睡覺。",
+    "nuance_note": "這句話用於描述每天重複的規律作息，是基礎的日常生活表達方式。",
+    "grammar_notes": [
+      "「毎晩」(每晚) 是時間副詞，句首使用時通常不加助詞。",
+      "「十時に」中的「に」表示動作發生的精確時間點。",
+      "動詞「寝ます」表示「睡覺」，是 N5 必學的高頻動詞。"
+    ],
+    "vocabulary": [
+      {
+        "term": "毎晩",
+        "reading": "まいばん",
+        "meaning": "每晚"
+      },
+      {
+        "term": "十時",
+        "reading": "じゅうじ",
+        "meaning": "十點"
+      },
+      {
+        "term": "寝ます",
+        "reading": "ねます",
+        "meaning": "睡覺"
+      }
+    ],
+    "quiz": {
+      "question": "請選出正確的助詞填入括號：毎晩、十時( )寝ます。",
+      "options": [
+        "に",
+        "を",
+        "は",
+        "が"
+      ],
+      "answer_index": 0,
+      "explanation": "在日文中，表示特定的時間點（如幾點、星期幾）時，必須在時間名詞後加上助詞「に」。"
+    }
+  },
+  {
+    "id": "acaad0ceb6",
+    "date": "2026-12-26",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": true,
+    "status": "Pending",
+    "review_count": 2,
+    "next_review_date": "2027-01-02",
+    "lesson_metadata": {
+      "lesson_number": 2,
+      "total_lessons": 3,
+      "date": "2026-12-26",
+      "jp_level": "N5",
+      "en_level": "A1",
+      "topic": "Daily Life & Work",
+      "is_saturday_review": true
+    },
+    "jp_sentence": "六時にうちへ帰ります。",
+    "jp_reading": "ろくじにうちへかえります。",
+    "en_sentence": "I go home at six.",
+    "en_ipa": "/aɪ ɡoʊ hoʊm æt sɪks/",
+    "zh_translation": "我六點回家。",
+    "nuance_note": "這是一個描述日常規律的標準句子。日文使用「へ」強調移動的方向，英文則注意 'home' 前面不需要介係詞 'to'。",
+    "grammar_notes": [
+      "日文：[時間] ＋ に：表示在特定的時間點進行動作。",
+      "日文：[場所] ＋ へ：表示移動的目的地，助詞「へ」在作為助詞時讀作 'e'。",
+      "日文：ます形：表示現在式的肯定，也可用於表達習慣性的動作。",
+      "英文：'at' ＋ [時間]：用於精確的時間點。",
+      "英文：'go home'：在表達「回家」時，home 作為副詞，不接 to。"
+    ],
+    "vocabulary": [
+      {
+        "term": "六時",
+        "reading": "ろくじ",
+        "meaning": "六點"
+      },
+      {
+        "term": "うち",
+        "reading": "うち",
+        "meaning": "家 / 住所"
+      },
+      {
+        "term": "帰ります",
+        "reading": "かえります",
+        "meaning": "回家 / 歸來"
+      },
+      {
+        "term": "home",
+        "reading": "hoʊm",
+        "meaning": "家 (副詞/名詞)"
+      },
+      {
+        "term": "six",
+        "reading": "sɪks",
+        "meaning": "六"
+      }
+    ],
+    "quiz": {
+      "question": "請選出「我六點回家」正確的日文表達：",
+      "options": [
+        "六時にうちへ帰ります。",
+        "六時をうちへ行きます。",
+        "六時にうちは帰ります。",
+        "六時へうちに行きます。"
+      ],
+      "answer_index": 0,
+      "explanation": "正確句型為「[時間]に [地點]へ [移動動詞]」。「六時」是時間點，接「に」；「うち」是目的地，接「へ」。"
+    }
+  },
+  {
+    "id": "06028c1e0f",
+    "date": "2026-12-26",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": true,
+    "status": "Pending",
+    "review_count": 2,
+    "next_review_date": "2027-01-02",
+    "lesson_number": 1,
+    "total_lessons": 3,
+    "jp_level": "N5",
+    "en_level": "A1",
+    "jp_sentence": "毎日、日本語を勉強します。",
+    "jp_reading": "まいにち、にほんごをべんきょうします。",
+    "en_sentence": "I study Japanese every day.",
+    "en_ipa": "/aɪ ˈstʌdi ˌdʒæpəˈniːz ˈɛvri deɪ/",
+    "zh_translation": "我每天學習日文。",
+    "nuance_note": "這是一個表達日常習慣的基礎句型，適用於描述規律性的活動。",
+    "grammar_notes": [
+      "「毎日」作為時間副詞，放在句首或動詞前，表示動作發生的頻率。",
+      "「～を」是受格助詞，用來表示動作（勉強）的對象（日本語）。",
+      "「勉強します」是動詞「勉強する」的禮貌體（ます形），用於一般陳述或未來打算。"
+    ],
+    "vocabulary": [
+      {
+        "term": "毎日",
+        "reading": "まいにち",
+        "meaning": "每天"
+      },
+      {
+        "term": "日本語",
+        "reading": "にほんご",
+        "meaning": "日文/日語"
+      },
+      {
+        "term": "勉強します",
+        "reading": "べんきょうします",
+        "meaning": "學習"
+      }
+    ],
+    "quiz": {
+      "question": "請選出「每天」在日文中的對應單字：",
+      "options": [
+        "毎週 (まいしゅう)",
+        "毎日 (まいにち)",
+        "毎月 (まいつき)",
+        "毎年 (まいねん)"
+      ],
+      "answer_index": 1,
+      "explanation": "「毎日」對應中文的「每天」。在日文中，「每」搭配不同的時間單位構成頻率副詞。"
+    }
+  },
+  {
     "id": "11a93a3439",
     "date": "2026-12-26",
     "slot": 3,
