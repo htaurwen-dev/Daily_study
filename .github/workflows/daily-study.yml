@@ -2,8 +2,8 @@ name: Daily EN/JP Study & Digest
 
 on:
   schedule:
-    # 20:30 TST (UTC+8) = 12:30 UTC
-    - cron: '41 21 * * *'
+    # 06:00 TST (UTC+8) = 22:00 UTC (previous day)
+    - cron: '0 22 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -36,7 +36,7 @@ on:
           - correct
           - wrong
       lesson_id:
-        description: 'Optional lesson id to mark Answered in data/lessons.json'
+        description: 'Optional: "today", comma-separated IDs, or single lesson id'
         required: false
         default: ''
 
@@ -112,15 +112,23 @@ jobs:
           python3 scripts/update_progress.py --lang "${{ inputs.lang }}" --result "${{ inputs.result }}"
           if [ -n "${{ inputs.lesson_id }}" ]; then
             python3 - << 'PYEOF'
-          import json, os
+          import datetime, json, os
           from pathlib import Path
           p = Path("data/lessons.json")
-          target_id = os.environ.get("LESSON_ID", "").strip()
-          if p.exists() and target_id:
+          raw = os.environ.get("LESSON_ID", "").strip()
+          if p.exists() and raw:
               items = json.loads(p.read_text(encoding="utf-8"))
-              for item in items:
-                  if item.get("id") == target_id:
-                      item["status"] = "Answered"
+              tz = datetime.timezone(datetime.timedelta(hours=8))
+              today = datetime.datetime.now(tz).date().isoformat()
+              if raw.lower() == "today":
+                  for item in items:
+                      if item.get("date") == today:
+                          item["status"] = "Answered"
+              else:
+                  ids = {x.strip() for x in raw.split(",") if x.strip()}
+                  for item in items:
+                      if item.get("id") in ids:
+                          item["status"] = "Answered"
               p.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PYEOF
           fi
