@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate daily EN/JP study lessons (default 3/day) with SRS, Saturday review, and static HTML pages."""
+"""Generate daily EN/JP study lessons (default 3/day) with v1.2 progression, SRS, and static HTML pages."""
 import datetime
 import hashlib
 import json
@@ -31,6 +31,142 @@ def append_github_env(key: str, value: str) -> None:
     if env_file:
         with open(env_file, "a", encoding="utf-8") as f:
             f.write(f"{key}={value}\n")
+
+
+def get_level_config_(profile: dict) -> dict:
+    target = 150
+    raw_target = profile.get("level_up_target")
+    if raw_target is not None and str(raw_target).strip() != "":
+        try:
+            parsed = int(raw_target)
+            if parsed >= 5:
+                target = parsed
+        except (TypeError, ValueError):
+            pass
+
+    topic_rotate = 21
+    raw_rotate = profile.get("topic_rotate_count")
+    if raw_rotate is not None and str(raw_rotate).strip() != "":
+        try:
+            parsed_t = int(raw_rotate)
+            if parsed_t >= 1:
+                topic_rotate = parsed_t
+        except (TypeError, ValueError):
+            pass
+
+    auto_enabled = profile.get("auto_level_enabled", True)
+    if isinstance(auto_enabled, str):
+        auto_enabled = auto_enabled.strip().upper() not in ("FALSE", "NO", "OFF", "0", "")
+    else:
+        auto_enabled = bool(auto_enabled)
+
+    return {
+        "target": target,
+        "topic_rotate": topic_rotate,
+        "wrong_streak_limit": 3,
+        "downgrade_keep_progress": max(0, round(target * 0.7)),
+        "auto_level_enabled": auto_enabled,
+        "ladders": {
+            "JP": ["N5", "N4", "N3", "N2", "N1"],
+            "EN": ["A1", "A2", "B1", "B2", "C1"],
+        },
+    }
+
+
+def normalize_level_(lang_key: str, raw_level, ladders: dict) -> dict:
+    ladder = ladders.get(lang_key, [])
+    upper = str(raw_level or "").strip().upper()
+    for i, code in enumerate(ladder):
+        if upper == code:
+            return {"code": code, "index": i}
+    pattern = r"\b(N[1-5])\b" if lang_key == "JP" else r"\b([ABC][12])\b"
+    match = re.search(pattern, upper)
+    if match:
+        code = match.group(1)
+        if code in ladder:
+            return {"code": code, "index": ladder.index(code)}
+    return {"code": str(raw_level or "").strip(), "index": -1}
+
+
+def get_difficulty_stage_hint_(lang_key: str, raw_level, progress: int, config: dict) -> str:
+    label = "日文" if lang_key == "JP" else "英文"
+    target = config["target"]
+    safe_progress = max(0, int(progress or 0))
+    info = normalize_level_(lang_key, raw_level, config["ladders"])
+    ladder = config["ladders"].get(lang_key, [])
+    next_level = ladder[info["index"] + 1] if 0 <= info["index"] < len(ladder) - 1 else ""
+    ratio = (safe_progress / target) if target > 0 else 0.0
+
+    if ratio < 0.32:
+        return (
+            f"{label}目前在 {info['code']} 適應期（{safe_progress}/{target}），"
+            "請以基礎高頻核心句型與簡潔短句為主，建立穩定語感。"
+        )
+    if ratio < 0.72:
+        return (
+            f"{label}目前在 {info['code']} 穩定期（{safe_progress}/{target}），"
+            "請使用標準複合句並適度加入常見口語或禮貌變化。"
+        )
+    next_hint = f"，並自然融入少量 {next_level} 常見詞彙或句型作為升級預熱" if next_level else ""
+    return (
+        f"{label}目前在 {info['code']} 衝刺銜接期（{safe_progress}/{target}），"
+        f"請使用進階自然表達{next_hint}。"
+    )
+
+
+def ensure_profile_defaults_(profile: dict, config: dict) -> dict:
+    current_topic = str(profile.get("current_topic") or "Daily Life & Work").strip()
+    profile.setdefault("jp_level", "N5")
+    profile.setdefault("en_level", "A1")
+    profile["current_topic"] = current_topic
+    profile.setdefault(
+        "topics",
+        [
+            "Daily Life & Work",
+            "Travel & Transit",
+            "Dining & Shopping",
+            "Meetings & Collaboration",
+            "Health & Fitness",
+            "Tech & Productivity",
+            "Culture & Hobbies",
+        ],
+    )
+    profile.setdefault("level_up_target", config["target"])
+    profile.setdefault("topic_rotate_count", config["topic_rotate"])
+    profile.setdefault("auto_level_enabled", config["auto_level_enabled"])
+    profile.setdefault("jp_progress", 0)
+    profile.setdefault("en_progress", 0)
+    profile.setdefault("jp_wrong_streak", 0)
+    profile.setdefault("en_wrong_streak", 0)
+    profile.setdefault("topic_progress", 0)
+    profile.setdefault("last_seen_topic", current_topic)
+    return profile
+
+
+def update_topic_rotation_(profile: dict, lessons_added: int, config: dict) -> None:
+    current_topic = str(profile.get("current_topic") or "Daily Life & Work").strip()
+    last_seen = str(profile.get("last_seen_topic") or current_topic).strip()
+    if current_topic != last_seen:
+        profile["topic_progress"] = 0
+        profile["last_seen_topic"] = current_topic
+        return
+
+    topic_progress = max(0, int(profile.get("topic_progress", 0) or 0)) + max(0, int(lessons_added))
+    rotate_count = config["topic_rotate"]
+    topics = [str(t).strip() for t in (profile.get("topics") or []) if str(t).strip()]
+
+    if topic_progress >= rotate_count and topics:
+        if current_topic in topics:
+            next_idx = (topics.index(current_topic) + 1) % len(topics)
+        else:
+            next_idx = 0
+        next_topic = topics[next_idx]
+        profile["current_topic"] = next_topic
+        profile["last_seen_topic"] = next_topic
+        profile["topic_progress"] = 0
+    else:
+        profile["topic_progress"] = topic_progress
+        profile["last_seen_topic"] = current_topic
 
 
 def detect_gemini_models(api_key: str) -> list[str]:
@@ -157,9 +293,14 @@ def next_srs_date(today: datetime.date, review_count: int, is_correct: bool) -> 
 
 
 def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
+    config = get_level_config_(profile)
     payload = json.dumps(
         {
             "profile": profile,
+            "config": {
+                "target": config["target"],
+                "topic_rotate": config["topic_rotate"],
+            },
             "lessons": lessons[: profile.get("history_limit", 60)],
             "site_url": site_url,
         },
@@ -177,6 +318,10 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
     .wrap {{ max-width:780px; margin:0 auto; padding:24px 16px 64px; }}
     .card {{ background:var(--card); border-radius:16px; padding:20px; box-shadow:0 8px 24px rgba(15,23,42,.06); margin-bottom:16px; }}
     .meta {{ color:var(--muted); font-size:14px; display:flex; gap:12px; flex-wrap:wrap; }}
+    .prog-strip {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-top:12px; }}
+    .prog-box {{ background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px 10px; font-size:12px; }}
+    .prog-bar {{ height:6px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-top:5px; }}
+    .prog-fill {{ height:100%; background:var(--accent); }}
     .jp {{ font-size:24px; font-weight:700; margin:12px 0 4px; }}
     .en {{ font-size:18px; color:#1e3a8a; margin:4px 0; }}
     .btn {{ display:block; width:100%; text-align:left; padding:14px 16px; margin:8px 0; border:1px solid #cbd5e1; border-radius:12px; background:#fff; font-size:16px; cursor:pointer; }}
@@ -195,6 +340,7 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
     <div class="card">
       <h1 style="margin:0 0 6px;">英日文每日學習</h1>
       <div class="meta" id="meta"></div>
+      <div class="prog-strip" id="progress-bars"></div>
       <div class="btn-row" id="day-tabs"></div>
       <div class="btn-row">
         <button class="pill-btn" onclick="speak('ja-JP', 1.0)">🇯🇵 日語正常</button>
@@ -238,6 +384,29 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
       speakText(text, lang, rate);
     }}
 
+    function renderProgress() {{
+      const p = STATE.profile || {{}};
+      const target = Math.max(1, Number(STATE.config?.target || 150));
+      const rotate = Math.max(1, Number(STATE.config?.topic_rotate || 21));
+      const jpPct = Math.min(100, Math.round(((Number(p.jp_progress || 0)) / target) * 100));
+      const enPct = Math.min(100, Math.round(((Number(p.en_progress || 0)) / target) * 100));
+      const topPct = Math.min(100, Math.round(((Number(p.topic_progress || 0)) / rotate) * 100));
+      document.getElementById("progress-bars").innerHTML = `
+        <div class="prog-box">
+          <div>JP ${{p.jp_level || "N5"}}：${{p.jp_progress || 0}}/${{target}} (${{jpPct}}%)</div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${{jpPct}}%;"></div></div>
+        </div>
+        <div class="prog-box">
+          <div>EN ${{p.en_level || "A1"}}：${{p.en_progress || 0}}/${{target}} (${{enPct}}%)</div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${{enPct}}%;"></div></div>
+        </div>
+        <div class="prog-box">
+          <div>領域：${{p.topic_progress || 0}}/${{rotate}} (${{topPct}}%)</div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${{topPct}}%;"></div></div>
+        </div>
+      `;
+    }}
+
     function render() {{
       const lesson = currentLesson();
       const meta = document.getElementById("meta");
@@ -245,6 +414,8 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
       const lCard = document.getElementById("lesson-card");
       const qCard = document.getElementById("quiz-card");
       const hist = document.getElementById("history");
+
+      renderProgress();
 
       if (!lesson) {{
         lCard.innerHTML = "<p>尚無課程資料，請先執行一次 GitHub Actions 工作流程。</p>";
@@ -310,12 +481,33 @@ def build_html(profile: dict, lessons: list[dict], site_url: str) -> str:
       }}).join("");
     }}
 
+    function syncRepoUrl(lesson, isCorrect) {{
+      const repoMatch = (STATE.site_url || "").match(/^https?:\/\/([^.]+)\.github\.io\/([^/]+)/);
+      if (!repoMatch) return "";
+      const owner = repoMatch[1];
+      const repo = repoMatch[2];
+      const res = isCorrect ? "correct" : "wrong";
+      return `https://github.com/${{owner}}/${{repo}}/actions/workflows/daily-study.yml`;
+    }}
+
     function choose(idx) {{
       const lesson = currentLesson();
       if (!lesson) return;
       answers[lesson.id] = idx;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
       render();
+      const q = lesson.quiz || {{}};
+      const isCorrect = idx === q.answer_index;
+      const wfUrl = syncRepoUrl(lesson, isCorrect);
+      const qCard = document.getElementById("quiz-card");
+      if (wfUrl && qCard) {{
+        const note = document.createElement("div");
+        note.style.marginTop = "10px";
+        note.style.fontSize = "13px";
+        note.style.color = "#475569";
+        note.innerHTML = `若要回寫 repo 進度（ID: <code>${{lesson.id}}</code>，結果：<code>${{isCorrect ? "correct" : "wrong"}}</code>），請至 <a href="${{wfUrl}}" target="_blank" rel="noopener">Actions → Run workflow</a> 選 <code>mode=progress</code>。`;
+        qCard.appendChild(note);
+      }}
     }}
 
     render();
@@ -331,7 +523,11 @@ def main() -> None:
     today_str = now.date().isoformat()
     is_saturday = now.weekday() == 5
 
-    profile = load_json(DATA_DIR / "profile.json", {})
+    profile_path = DATA_DIR / "profile.json"
+    profile = load_json(profile_path, {})
+    config = get_level_config_(profile)
+    ensure_profile_defaults_(profile, config)
+
     lessons = load_json(DATA_DIR / "lessons.json", [])
     lessons_per_day = max(1, int(profile.get("lessons_per_day", 3)))
     force_send = os.environ.get("FORCE_SEND", "false").lower() == "true"
@@ -347,6 +543,12 @@ def main() -> None:
     elif prev_has_pending and pause_if_pending and not force_send:
         skipped = True
     else:
+        jp_hint = get_difficulty_stage_hint_(
+            "JP", profile.get("jp_level"), profile.get("jp_progress", 0), config
+        )
+        en_hint = get_difficulty_stage_hint_(
+            "EN", profile.get("en_level"), profile.get("en_progress", 0), config
+        )
         api_key = os.environ.get("GEMINI_API_KEY", "").strip()
         existing_jps = [x.get("jp_sentence", "") for x in lessons[:15] if x.get("jp_sentence")]
         new_items = []
@@ -354,8 +556,9 @@ def main() -> None:
             if api_key:
                 prompt = (
                     f"Generate EN/JP study lesson #{slot} of {lessons_per_day} as strict JSON for date {today_str}, "
-                    f"JP level {profile.get('jp_level', 'N4')}, EN level {profile.get('en_level', 'B1')}, "
+                    f"JP level {profile.get('jp_level', 'N5')}, EN level {profile.get('en_level', 'A1')}, "
                     f"topic {profile.get('current_topic', 'Daily Life & Work')}, is_saturday_review={is_saturday}. "
+                    f"Progression guidance: {jp_hint} {en_hint} "
                     f"Avoid repeating these recent JP sentences: {existing_jps}. "
                     "Keys: jp_sentence, jp_reading, en_sentence, en_ipa, zh_translation, nuance_note, "
                     "grammar_notes (array of strings), vocabulary (array of {term, reading, meaning}), "
@@ -394,6 +597,10 @@ def main() -> None:
         limit = int(profile.get("history_limit", 60))
         lessons = lessons[:limit]
         save_json(DATA_DIR / "lessons.json", lessons)
+
+        update_topic_rotation_(profile, len(new_items), config)
+
+    save_json(profile_path, profile)
 
     lessons.sort(key=lambda x: (x.get("date", ""), -(x.get("slot", 1))), reverse=True)
     site_url = os.environ.get("SITE_URL", "").strip()
