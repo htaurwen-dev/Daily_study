@@ -6,18 +6,48 @@ on:
     - cron: '30 12 * * *'
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'Run daily lesson or update quiz progress'
+        required: false
+        default: 'daily'
+        type: choice
+        options:
+          - daily
+          - progress
       force_send:
-        description: 'Force generate & send even if last lesson is Pending'
+        description: 'Force generate & send even if last lesson is Pending (daily mode)'
         required: false
         default: 'false'
+      lang:
+        description: 'Language for progress mode (JP / EN / BOTH)'
+        required: false
+        default: 'BOTH'
+        type: choice
+        options:
+          - BOTH
+          - JP
+          - EN
+      result:
+        description: 'Quiz result for progress mode (correct / wrong)'
+        required: false
+        default: 'correct'
+        type: choice
+        options:
+          - correct
+          - wrong
+      lesson_id:
+        description: 'Optional lesson id to mark Answered in data/lessons.json'
+        required: false
+        default: ''
 
 permissions:
   contents: write
   pages: write
   id-token: write
-  
+
 jobs:
   study:
+    if: github.event_name == 'schedule' || inputs.mode == 'daily' || inputs.mode == ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -53,7 +83,60 @@ jobs:
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           LESSON_SKIPPED: ${{ env.LESSON_SKIPPED }}
         run: python3 scripts/send_email.py
-     
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+
+  progress:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'progress'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update JP/EN progress & rebuild docs/index.html
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          python3 scripts/update_progress.py --lang "${{ inputs.lang }}" --result "${{ inputs.result }}"
+          if [ -n "${{ inputs.lesson_id }}" ]; then
+            python3 - << 'PYEOF'
+          import json, os
+          from pathlib import Path
+          p = Path("data/lessons.json")
+          target_id = os.environ.get("LESSON_ID", "").strip()
+          if p.exists() and target_id:
+              items = json.loads(p.read_text(encoding="utf-8"))
+              for item in items:
+                  if item.get("id") == target_id:
+                      item["status"] = "Answered"
+              p.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PYEOF
+          fi
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          LESSON_ID: ${{ inputs.lesson_id }}
+
+      - name: Commit updated profile & lessons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(study): update progress (${{ inputs.lang }}:${{ inputs.result }})"
+            git push
+          fi
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
