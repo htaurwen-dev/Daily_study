@@ -1,1 +1,178 @@
-[]
+[
+  {
+    "id": "11a93a3439",
+    "date": "2026-12-26",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": true,
+    "status": "Pending",
+    "review_count": 1,
+    "next_review_date": "2026-12-29",
+    "jp_sentence": "九時から五時まで働きます。",
+    "jp_reading": "くじからごじまではたらきます。",
+    "en_sentence": "I work from nine to five.",
+    "en_ipa": "/aɪ wɜːrk frʌm naɪn tuː faɪv/",
+    "zh_translation": "我從九點工作到五點。",
+    "nuance_note": "這是一個表達日常工作時段的標準句型。適逢週六複習，重點在於掌握時間點與動作的結合。",
+    "grammar_notes": [
+      "「から」表示時間或空間的起點，相當於中文的「從」。",
+      "「まで」表示時間或空間的終點，相當於中文的「到」。",
+      "「働きます」是動詞「働く」的禮貌形（ます形），表示習慣性的動作。"
+    ],
+    "vocabulary": [
+      {
+        "term": "九時",
+        "reading": "くじ",
+        "meaning": "九點"
+      },
+      {
+        "term": "五時",
+        "reading": "ごじ",
+        "meaning": "五點"
+      },
+      {
+        "term": "働きます",
+        "reading": "はたらきます",
+        "meaning": "工作"
+      },
+      {
+        "term": "から",
+        "reading": "から",
+        "meaning": "從"
+      },
+      {
+        "term": "まで",
+        "reading": "まで",
+        "meaning": "到"
+      }
+    ],
+    "quiz": {
+      "question": "要表達「從」與「到」的時間範圍，應該使用哪一組助詞？",
+      "options": [
+        "から...まで",
+        "に...まで",
+        "を...に",
+        "は...が"
+      ],
+      "answer_index": 0,
+      "explanation": "在日文中，「から」代表起點，「まで」代表終點。例如「九時から五時まで」即為「從九點到五點」。"
+    }
+  },
+  {
+    "id": "e4c0f1bdf5",
+    "date": "2026-12-26",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": true,
+    "status": "Pending",
+    "review_count": 1,
+    "next_review_date": "2026-12-29",
+    "lesson_number": 2,
+    "jp_sentence": "朝、コーヒーを飲みます。",
+    "jp_reading": "あさ、コーヒーをのみます。",
+    "en_sentence": "I drink coffee every morning.",
+    "en_ipa": "/aɪ drɪŋk ˈkɒfi ˈɛvri ˈmɔːrnɪŋ/",
+    "zh_translation": "我每天早上喝咖啡。",
+    "nuance_note": "這是在日文與英文中最基礎的「習慣」表達方式，適合初學者建立穩定的主詞、動詞、受詞結構感。",
+    "grammar_notes": [
+      "日文「～を飲みます」中的「を」是助詞，用來標記動作的對象（受詞）。",
+      "英文現在簡單式 (Present Simple) 用於表達日常習慣或例行公事。",
+      "「朝」(あさ) 在此作為時間副詞使用，前方不需加介系詞。"
+    ],
+    "vocabulary": [
+      {
+        "term": "朝",
+        "reading": "あさ",
+        "meaning": "早上"
+      },
+      {
+        "term": "コーヒー",
+        "reading": "コーヒー",
+        "meaning": "咖啡"
+      },
+      {
+        "term": "飲みます",
+        "reading": "のみます",
+        "meaning": "喝"
+      },
+      {
+        "term": "Every morning",
+        "reading": "N/A",
+        "meaning": "每天早上"
+      }
+    ],
+    "quiz": {
+      "question": "在日文中，要表示「喝咖啡」時，咖啡後方應該使用哪個助詞？",
+      "options": [
+        "が",
+        "を",
+        "に",
+        "へ"
+      ],
+      "answer_index": 1,
+      "explanation": "在日文中，動作（如：喝、吃、看）的對象通常使用助詞「を」來標記。"
+    }
+  },
+  {
+    "id": "f0645ad8eb",
+    "date": "2026-12-26",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": true,
+    "status": "Pending",
+    "review_count": 1,
+    "next_review_date": "2026-12-29",
+    "lesson_number": 1,
+    "total_lessons": 3,
+    "jp_level": "N5",
+    "en_level": "A1",
+    "jp_sentence": "九時に会社へ行きます。",
+    "jp_reading": "くじにかいしゃへいきます。",
+    "en_sentence": "I go to the office at nine.",
+    "en_ipa": "/aɪ ɡoʊ tu ðə ˈɔːfɪs æt naɪn/",
+    "zh_translation": "我九點去公司。",
+    "nuance_note": "這是一個描述每日例行公事（Routine）的基礎句型。日文使用「ます」形表示習慣，英文使用現在簡單式（Present Simple）。",
+    "grammar_notes": [
+      "「時間 + に」：日文中表示具體的時間點需加助詞「に」。",
+      "「場所 + へ」：助詞「へ」唸作 'e'，表示移動的目的地。",
+      "English: Use 'at' before specific time points (e.g., at 9:00).",
+      "English: 'Go to' is the standard way to express movement towards a destination."
+    ],
+    "vocabulary": [
+      {
+        "term": "九時",
+        "reading": "くじ",
+        "meaning": "九點"
+      },
+      {
+        "term": "会社",
+        "reading": "かいしゃ",
+        "meaning": "公司"
+      },
+      {
+        "term": "行きます",
+        "reading": "いきます",
+        "meaning": "去"
+      },
+      {
+        "term": "office",
+        "reading": "N/A",
+        "meaning": "辦公室/公司"
+      }
+    ],
+    "quiz": {
+      "question": "請選出表示「在九點」的正確日文助詞：九時（　）会社へ行きます。",
+      "options": [
+        "を",
+        "に",
+        "が",
+        "は"
+      ],
+      "answer_index": 1,
+      "explanation": "在日文中，表示特定的、具體的時間點（如九點、週一）時，必須使用助詞「に」。"
+    }
+  }
+]

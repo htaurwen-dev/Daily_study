@@ -1,66 +1,36 @@
 {
-  "subject": "[每日英日文] 2026-12-25｜6 句精選｜Daily Life & Work",
-  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=fb823bd357",
+  "subject": "[每日英日文] 2026-12-26｜3 句精選｜Daily Life & Work",
+  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f0645ad8eb",
   "items": [
     {
       "slot": 1,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=fb823bd357",
-      "jp_sentence": "今日の仕事が終わった後、クリスマスケーキを買いにデパートへ行く予定です。",
-      "jp_reading": "きょうのしごとがおわったあと、クリスマスケーキをかいにデパートへいくよていです。",
-      "en_sentence": "After finishing work today, I plan to go to the department store to buy a Christmas cake.",
-      "zh_translation": "今天的工作結束後，我打算去百貨公司買聖誕蛋糕。",
-      "nuance_note": "這句話描述了工作與個人生活的平衡，適合在節慶期間表達下班後的行程安排。使用「予定です」表現出既定的規劃感。"
-    },
-    {
-      "slot": 1,
-      "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=511a378931",
-      "jp_sentence": "忙しいですが、定時に仕事を終えて、家族とクリスマスパーティーをすることにしました。",
-      "jp_reading": "いそがしいですが、ていじにしごとをおえて、かぞくとクリスマスパーティーをすることにしました。",
-      "en_sentence": "I'm busy, but I've decided to finish work on time and have a Christmas party with my family.",
-      "zh_translation": "雖然很忙，但我決定準時下班，和家人一起舉辦聖誕派對。",
-      "nuance_note": "這句話描述了在繁忙的職場生活中尋求工作與生活平衡的決定。使用了「～することにする」來強調這是說話者個人的主觀抉擇，特別適合在聖誕節這樣的節慶場合使用。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f0645ad8eb",
+      "jp_sentence": "九時に会社へ行きます。",
+      "jp_reading": "くじにかいしゃへいきます。",
+      "en_sentence": "I go to the office at nine.",
+      "zh_translation": "我九點去公司。",
+      "nuance_note": "這是一個描述每日例行公事（Routine）的基礎句型。日文使用「ます」形表示習慣，英文使用現在簡單式（Present Simple）。"
     },
     {
       "slot": 2,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=635049a698",
-      "jp_sentence": "資料を先に共有しておきますね。",
-      "jp_reading": "しりょうをさきにきょうゆうしておきますね。",
-      "en_sentence": "I'll share the deck ahead of time so you can review it.",
-      "zh_translation": "我先把簡報分享給你，方便你先看過。",
-      "nuance_note": "「〜ておく」強調事先準備，對應 ahead of time。"
-    },
-    {
-      "slot": 2,
-      "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f29f686aca",
-      "jp_sentence": "今日は同僚に「メリークリスマス」と言いながら、小さなプレゼントを渡すつもりです。",
-      "jp_reading": "きょうは どうりょうに 「メリークリスマス」と いいながら、ちいさな プレゼントを わたす つもりです。",
-      "en_sentence": "Today, I plan to give small gifts to my colleagues while wishing them a Merry Christmas.",
-      "zh_translation": "今天我打算一邊跟同事說「聖誕快樂」，一邊送他們小禮物。",
-      "nuance_note": "這句話描述了在職場環境中結合社交問候與實際行動的情境，使用了 N4 級別的核心語法「ながら」和「つもり」。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=e4c0f1bdf5",
+      "jp_sentence": "朝、コーヒーを飲みます。",
+      "jp_reading": "あさ、コーヒーをのみます。",
+      "en_sentence": "I drink coffee every morning.",
+      "zh_translation": "我每天早上喝咖啡。",
+      "nuance_note": "這是在日文與英文中最基礎的「習慣」表達方式，適合初學者建立穩定的主詞、動詞、受詞結構感。"
     },
     {
       "slot": 3,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=0dc8225344",
-      "jp_sentence": "明日からは冬休みなので、今日中にデスクを片付けなければなりません。",
-      "jp_reading": "あしたからはふゆやすみなので、きょうじゅうにデスクをかたづけなければなりません。",
-      "en_sentence": "Since winter break starts tomorrow, I must tidy up my desk by the end of today.",
-      "zh_translation": "因為明天開始放寒假，所以我必須在今天之內把辦公桌整理乾淨。",
-      "nuance_note": "這句話描述了在長假開始前處理剩餘工作的典型職場情境。使用「〜なければなりません」表達了一種強烈的責任感或義務。"
-    },
-    {
-      "slot": 3,
-      "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=676a3a471e",
-      "jp_sentence": "今日は休日で仕事が暇なので、早くレポートを終わらせて帰る予定です。",
-      "jp_reading": "きょうはきゅうじつでしごとがひまなのて、はやくレポートをおわらせてかえるよていです。",
-      "en_sentence": "Since work is slow today because of the holiday, I'm planning to finish my reports early and head home.",
-      "zh_translation": "因為今天放假，工作比較輕鬆，所以我打算早點完成報告後回家。",
-      "nuance_note": "此句子使用了「〜なので」來表示原因，語氣比「〜から」更為客觀且委婉，適合在職場環境中使用。此外「暇（ひま）」在商業場合指工作量不多。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=11a93a3439",
+      "jp_sentence": "九時から五時まで働きます。",
+      "jp_reading": "くじからごじまではたらきます。",
+      "en_sentence": "I work from nine to five.",
+      "zh_translation": "我從九點工作到五點。",
+      "nuance_note": "這是一個表達日常工作時段的標準句型。適逢週六複習，重點在於掌握時間點與動作的結合。"
     }
   ]
 }
