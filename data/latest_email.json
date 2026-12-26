@@ -1,66 +1,36 @@
 {
-  "subject": "[每日英日文] 2026-12-26｜6 句精選｜Daily Life & Work",
-  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=06028c1e0f",
+  "subject": "[每日英日文] 2026-12-27｜3 句精選｜Daily Life & Work",
+  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=c70b5fe615",
   "items": [
     {
       "slot": 1,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=06028c1e0f",
-      "jp_sentence": "毎日、日本語を勉強します。",
-      "jp_reading": "まいにち、にほんごをべんきょうします。",
-      "en_sentence": "I study Japanese every day.",
-      "zh_translation": "我每天學習日文。",
-      "nuance_note": "這是一個表達日常習慣的基礎句型，適用於描述規律性的活動。"
-    },
-    {
-      "slot": 1,
-      "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f0645ad8eb",
-      "jp_sentence": "九時に会社へ行きます。",
-      "jp_reading": "くじにかいしゃへいきます。",
-      "en_sentence": "I go to the office at nine.",
-      "zh_translation": "我九點去公司。",
-      "nuance_note": "這是一個描述每日例行公事（Routine）的基礎句型。日文使用「ます」形表示習慣，英文使用現在簡單式（Present Simple）。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=c70b5fe615",
+      "jp_sentence": "レポートを書きます。",
+      "jp_reading": "レポートをかきます。",
+      "en_sentence": "I write a report.",
+      "zh_translation": "我寫報告。",
+      "nuance_note": "這是一個基礎的「主詞-賓語-動詞」結構。在職場中，「レポート」(Report) 是最常用的外來語之一。"
     },
     {
       "slot": 2,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=acaad0ceb6",
-      "jp_sentence": "六時にうちへ帰ります。",
-      "jp_reading": "ろくじにうちへかえります。",
-      "en_sentence": "I go home at six.",
-      "zh_translation": "我六點回家。",
-      "nuance_note": "這是一個描述日常規律的標準句子。日文使用「へ」強調移動的方向，英文則注意 'home' 前面不需要介係詞 'to'。"
-    },
-    {
-      "slot": 2,
-      "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=e4c0f1bdf5",
-      "jp_sentence": "朝、コーヒーを飲みます。",
-      "jp_reading": "あさ、コーヒーをのみます。",
-      "en_sentence": "I drink coffee every morning.",
-      "zh_translation": "我每天早上喝咖啡。",
-      "nuance_note": "這是在日文與英文中最基礎的「習慣」表達方式，適合初學者建立穩定的主詞、動詞、受詞結構感。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=833f9b37c7",
+      "jp_sentence": "朝、パンを食べます。",
+      "jp_reading": "あさ、パンをたべます。",
+      "en_sentence": "I eat bread in the morning.",
+      "zh_translation": "我在早上吃麵包。",
+      "nuance_note": "這是一個描述日常習慣的基礎句型。日文中的「パン」是外來語，源自葡萄牙語。"
     },
     {
       "slot": 3,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=94bcf2053e",
-      "jp_sentence": "毎晩、十時に寝ます。",
-      "jp_reading": "まいばん、じゅうじにねます。",
-      "en_sentence": "I sleep at ten every night.",
-      "zh_translation": "我每天晚上十點睡覺。",
-      "nuance_note": "這句話用於描述每天重複的規律作息，是基礎的日常生活表達方式。"
-    },
-    {
-      "slot": 3,
-      "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=11a93a3439",
-      "jp_sentence": "九時から五時まで働きます。",
-      "jp_reading": "くじからごじまではたらきます。",
-      "en_sentence": "I work from nine to five.",
-      "zh_translation": "我從九點工作到五點。",
-      "nuance_note": "這是一個表達日常工作時段的標準句型。適逢週六複習，重點在於掌握時間點與動作的結合。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f38ecdcd8f",
+      "jp_sentence": "十二時に休みます。",
+      "jp_reading": "じゅうにじにやすみます。",
+      "en_sentence": "I take a break at noon.",
+      "zh_translation": "我在十二點休息。",
+      "nuance_note": "這是一個基礎的日常或職場短句，強調在特定時間點進行固定的動作。"
     }
   ]
 }

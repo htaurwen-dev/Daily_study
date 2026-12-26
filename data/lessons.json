@@ -1,5 +1,155 @@
 [
   {
+    "id": "f38ecdcd8f",
+    "date": "2026-12-27",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 3,
+    "next_review_date": "2027-01-10",
+    "lesson_number": 3,
+    "jp_sentence": "十二時に休みます。",
+    "jp_reading": "じゅうにじにやすみます。",
+    "en_sentence": "I take a break at noon.",
+    "en_ipa": "/aɪ teɪk ə breɪk æt nuːn/",
+    "zh_translation": "我在十二點休息。",
+    "nuance_note": "這是一個基礎的日常或職場短句，強調在特定時間點進行固定的動作。",
+    "grammar_notes": [
+      "「[時間]に」：接在具體時間後面，表示動作發生的時間點。",
+      "「休みます」：為動詞「休む」的禮貌體，可用於午休或工作中的小憩。",
+      "「at noon」：在英文中表示中午十二點，是極高頻的固定用法。"
+    ],
+    "vocabulary": [
+      {
+        "term": "十二時",
+        "reading": "じゅうにじ",
+        "meaning": "12點"
+      },
+      {
+        "term": "休みます",
+        "reading": "やすみます",
+        "meaning": "休息"
+      },
+      {
+        "term": "Take a break",
+        "reading": "teɪk ə breɪk",
+        "meaning": "休息（短時間的休息）"
+      },
+      {
+        "term": "Noon",
+        "reading": "nuːn",
+        "meaning": "正午；中午"
+      }
+    ],
+    "quiz": {
+      "question": "請選出「休息」的正確日文讀音：",
+      "options": [
+        "やすみます (Yasumimasu)",
+        "たべます (Tabemasu)",
+        "のみます (Nomimasu)",
+        "ねます (Nemasu)"
+      ],
+      "answer_index": 0,
+      "explanation": "「休みます」讀作「やすみます」。其餘選項分別是「吃」、「喝」、「睡覺」。"
+    }
+  },
+  {
+    "id": "833f9b37c7",
+    "date": "2026-12-27",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 3,
+    "next_review_date": "2027-01-10",
+    "jp_sentence": "朝、パンを食べます。",
+    "jp_reading": "あさ、パンをたべます。",
+    "en_sentence": "I eat bread in the morning.",
+    "en_ipa": "/aɪ iːt brɛd ɪn ðə ˈmɔːrnɪŋ/",
+    "zh_translation": "我在早上吃麵包。",
+    "nuance_note": "這是一個描述日常習慣的基礎句型。日文中的「パン」是外來語，源自葡萄牙語。",
+    "grammar_notes": [
+      "時間名詞「朝（あさ）」直接置於句首作為時間修飾語。",
+      "助詞「を」用於標示動詞「食べます」的直接受詞（吃什麼）。",
+      "「食べます」是「食べる」的禮貌形（ます形），用於一般日常對話。"
+    ],
+    "vocabulary": [
+      {
+        "term": "朝",
+        "reading": "あさ",
+        "meaning": "早上"
+      },
+      {
+        "term": "パン",
+        "reading": "パン",
+        "meaning": "麵包"
+      },
+      {
+        "term": "食べます",
+        "reading": "たべます",
+        "meaning": "吃"
+      }
+    ],
+    "quiz": {
+      "question": "請填入正確的助詞：朝、パン（　）食べます。",
+      "options": [
+        "を",
+        "に",
+        "で",
+        "が"
+      ],
+      "answer_index": 0,
+      "explanation": "在日文語法中，標示動作的對象（受詞，如此處的麵包）需要使用助詞「を」。"
+    }
+  },
+  {
+    "id": "c70b5fe615",
+    "date": "2026-12-27",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 3,
+    "next_review_date": "2027-01-10",
+    "jp_sentence": "レポートを書きます。",
+    "jp_reading": "レポートをかきます。",
+    "en_sentence": "I write a report.",
+    "en_ipa": "/aɪ raɪt ə rɪˈpɔːrt/",
+    "zh_translation": "我寫報告。",
+    "nuance_note": "這是一個基礎的「主詞-賓語-動詞」結構。在職場中，「レポート」(Report) 是最常用的外來語之一。",
+    "grammar_notes": [
+      "「を」是助詞，用來接在「受詞（動作的對象）」後面。",
+      "「書きます」是「寫」的禮貌體，適合在工作環境中使用。"
+    ],
+    "vocabulary": [
+      {
+        "term": "レポート",
+        "reading": "レポート",
+        "meaning": "報告"
+      },
+      {
+        "term": "書きます",
+        "reading": "かきます",
+        "meaning": "寫"
+      }
+    ],
+    "quiz": {
+      "question": "在日文中，如果想要表達「寫報告」，應該在哪個位置填入助詞「を」？",
+      "options": [
+        "レポート を 書きます",
+        "書きます を レポート",
+        "を レポート 書きます",
+        "レポート 書きます を"
+      ],
+      "answer_index": 0,
+      "explanation": "日文的助詞「を」必須放在受詞（レポート）的後面，動作（書きます）的前面。"
+    }
+  },
+  {
     "id": "94bcf2053e",
     "date": "2026-12-26",
     "slot": 3,
