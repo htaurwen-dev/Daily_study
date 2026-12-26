@@ -3,7 +3,7 @@ name: Daily EN/JP Study & Digest
 on:
   schedule:
     # 20:30 TST (UTC+8) = 12:30 UTC
-    - cron: '30 12 * * *'
+    - cron: '41 21 * * *'
   workflow_dispatch:
     inputs:
       mode:
