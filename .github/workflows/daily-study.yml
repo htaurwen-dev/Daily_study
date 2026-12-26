@@ -107,6 +107,7 @@ jobs:
       - name: Update JP/EN progress & rebuild docs/index.html
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          LESSON_ID: ${{ inputs.lesson_id }}
         run: |
           python3 scripts/update_progress.py --lang "${{ inputs.lang }}" --result "${{ inputs.result }}"
           if [ -n "${{ inputs.lesson_id }}" ]; then
@@ -123,9 +124,6 @@ jobs:
               p.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PYEOF
           fi
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          LESSON_ID: ${{ inputs.lesson_id }}
 
       - name: Commit updated profile & lessons
         run: |
