@@ -1,5 +1,164 @@
 [
   {
+    "id": "3ac844f24d",
+    "date": "2026-12-30",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 6,
+    "next_review_date": "Mastered",
+    "jp_sentence": "公園で写真を撮ります。",
+    "jp_reading": "こうえんで しゃしんを とります。",
+    "en_sentence": "I take a photo at the park.",
+    "en_ipa": "/aɪ teɪk ə ˈfoʊˌtoʊ æt ðə pɑːrk/",
+    "zh_translation": "我在公園拍照。",
+    "nuance_note": "這是一個描述日常休閒活動的高頻句子，展示了地點助詞與動作對象的基礎用法。",
+    "grammar_notes": [
+      "「場所 + で」：助詞「で」表示動作發生的地點，在此指「在公園」。",
+      "「名詞 + を」：助詞「を」引出動作的對象（受詞），在此指「照片」。",
+      "「撮ります」：動詞「撮る」的禮貌形（ます形），專用於拍照或攝影。"
+    ],
+    "vocabulary": [
+      {
+        "term": "公園",
+        "reading": "こうえん",
+        "meaning": "公園"
+      },
+      {
+        "term": "写真",
+        "reading": "しゃしん",
+        "meaning": "照片"
+      },
+      {
+        "term": "撮ります",
+        "reading": "とります",
+        "meaning": "拍攝"
+      }
+    ],
+    "quiz": {
+      "question": "請選出括號內最正確的動詞：公園で写真を（　）。",
+      "options": [
+        "撮ります",
+        "食べます",
+        "読みます",
+        "行きます"
+      ],
+      "answer_index": 0,
+      "explanation": "在日語中，「拍照」的固定搭配是「写真を撮（と）ります」。其餘選項分別為吃（食べます）、讀（読みます）、去（行きます），語意不通。"
+    }
+  },
+  {
+    "id": "03dffd3dae",
+    "date": "2026-12-30",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 6,
+    "next_review_date": "Mastered",
+    "lesson_number": 2,
+    "total_lessons": 3,
+    "jp_level": "N5",
+    "en_level": "A2",
+    "jp_sentence": "うちで映画を見ます。",
+    "jp_reading": "うちでえいがをみます。",
+    "en_sentence": "I watch a movie at home.",
+    "en_ipa": "/aɪ wɒtʃ ə ˈmuːvi æt hoʊm/",
+    "zh_translation": "我在家看電影。",
+    "nuance_note": "這是一個描述日常生活習慣的簡單句子。日文中，動作發生的地點後接助詞「で」。",
+    "grammar_notes": [
+      "地點 + で：表示動作進行的地點（動作場所）。",
+      "名詞 + を：表示動作的直接對象（賓語）。",
+      "～ます：動詞的禮貌體現在式，可用於表達習慣或未來的動作。"
+    ],
+    "vocabulary": [
+      {
+        "term": "うち",
+        "reading": "うち",
+        "meaning": "家、住所"
+      },
+      {
+        "term": "映画",
+        "reading": "えいが",
+        "meaning": "電影"
+      },
+      {
+        "term": "見ます",
+        "reading": "みます",
+        "meaning": "看、觀看"
+      },
+      {
+        "term": "で",
+        "reading": "で",
+        "meaning": "在（助詞，表示地點）"
+      }
+    ],
+    "quiz": {
+      "question": "如何用日文說「在家看電影」？",
+      "options": [
+        "うちで映画を見ます。",
+        "うちに映画を見ます。",
+        "うちを映画を見ます。",
+        "うちへ映画を見ます。"
+      ],
+      "answer_index": 0,
+      "explanation": "在特定地點進行某項動作時，地點名詞後方應使用助詞「で」。其他選項中，「に」通常表示存在的地點或特定時間，「を」接在動作對象之後，「へ」則表示移動的方向。"
+    }
+  },
+  {
+    "id": "4d7b809d4c",
+    "date": "2026-12-30",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 6,
+    "next_review_date": "Mastered",
+    "jp_sentence": "事務所で電話をかけます。",
+    "jp_reading": "じむしょで でんわを かけます。",
+    "en_sentence": "I make a phone call at the office.",
+    "en_ipa": "/aɪ meɪk ə foʊn kɔːl æt ðə ˈɔːfɪs/",
+    "zh_translation": "我在辦公室打電話。",
+    "nuance_note": "這是一個基礎的職場動作描述，重點在於特定地點與特定動詞的搭配。",
+    "grammar_notes": [
+      "助詞「で」用於標示動作發生的地點。",
+      "「電話をかけます」是一個固定搭配，表示「撥打電話」。",
+      "動詞「かけます」是「かける」的禮貌形（ます形）。"
+    ],
+    "vocabulary": [
+      {
+        "term": "事務所",
+        "reading": "じむしょ",
+        "meaning": "辦公室"
+      },
+      {
+        "term": "電話",
+        "reading": "でんわ",
+        "meaning": "電話"
+      },
+      {
+        "term": "かけます",
+        "reading": "かけます",
+        "meaning": "撥打（電話）"
+      }
+    ],
+    "quiz": {
+      "question": "請選擇正確的助詞填入空格：事務所（　）電話をかけます。",
+      "options": [
+        "に",
+        "で",
+        "を",
+        "へ"
+      ],
+      "answer_index": 1,
+      "explanation": "在日文中，表示「在某處進行動作」的地點後方需加上助詞「で」。"
+    }
+  },
+  {
     "id": "0a3661b6b4",
     "date": "2026-12-29",
     "slot": 3,
