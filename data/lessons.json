@@ -1,5 +1,157 @@
 [
   {
+    "id": "927ad6f04e",
+    "date": "2026-12-29",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 4,
+    "next_review_date": "2027-01-28",
+    "jp_sentence": "コンビニでサンドイッチを買います。",
+    "jp_reading": "こんびにで さんどいっちを かいます。",
+    "en_sentence": "I buy a sandwich at the convenience store.",
+    "en_ipa": "/aɪ baɪ ə ˈsændwɪtʃ æt ðə kənˈviːniəns stɔːr/",
+    "zh_translation": "我在便利商店買三明治。",
+    "nuance_note": "這個句子展示了如何描述日常的購買行為，並練習使用日文中的場所助詞「で」。",
+    "grammar_notes": [
+      "「場所 + で」：表示動作發生的地點，這裡指的是「在」便利商店。",
+      "「名詞 + を」：表示動作的直接受詞，這裡標示所買的物品是「三明治」。",
+      "「買います」：動詞「買う」的禮貌形（ます形），用於描述習慣或未來的行為。",
+      "EN A2: 使用 Present Simple (一般現在時) 表達規律性的日常活動。"
+    ],
+    "vocabulary": [
+      {
+        "term": "コンビニ",
+        "reading": "こんびに",
+        "meaning": "便利商店"
+      },
+      {
+        "term": "サンドイッチ",
+        "reading": "さんどいっち",
+        "meaning": "三明治"
+      },
+      {
+        "term": "買います",
+        "reading": "かいます",
+        "meaning": "購買"
+      }
+    ],
+    "quiz": {
+      "question": "如果要說「在便利商店買東西」，應使用哪個助詞來標記「地點」？",
+      "options": [
+        "を (標示受詞)",
+        "で (標示動作地點)",
+        "に (標示存在或目的地)",
+        "へ (標示移動方向)"
+      ],
+      "answer_index": 1,
+      "explanation": "在日文中，當我們要表達「在」某個地方進行「某個動作」時，該地點後方必須加上助詞「で」。"
+    }
+  },
+  {
+    "id": "72a0a571e4",
+    "date": "2026-12-29",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 4,
+    "next_review_date": "2027-01-28",
+    "lesson_number": 2,
+    "jp_sentence": "午後、会議があります。",
+    "jp_reading": "ごご、かいぎが あります。",
+    "en_sentence": "I have a meeting in the afternoon.",
+    "en_ipa": "/aɪ hæv ə ˈmiːtɪŋ ɪn ðə ˌæftərˈnuːn/",
+    "zh_translation": "下午有會議。",
+    "nuance_note": "使用基礎的「～があります」句型來表達工作上的行程安排，這在商務日常中非常實用。",
+    "grammar_notes": [
+      "「午後（ごご）」放在句首作為時間修飾語。",
+      "「～があります」在這裡表示「有某個活動」或「某事即將發生」。",
+      "助詞「が」標示出存在的主體（即會議）。"
+    ],
+    "vocabulary": [
+      {
+        "term": "午後",
+        "reading": "ごご",
+        "meaning": "下午"
+      },
+      {
+        "term": "会議",
+        "reading": "かいぎ",
+        "meaning": "會議"
+      },
+      {
+        "term": "あります",
+        "reading": "あります",
+        "meaning": "有 / 存在"
+      }
+    ],
+    "quiz": {
+      "question": "「午後、会議があります。」中，「会議」的意思是什麼？",
+      "options": [
+        "午餐",
+        "會議",
+        "文件",
+        "加班"
+      ],
+      "answer_index": 1,
+      "explanation": "「会議（かいぎ）」是指「會議」。全句意為「下午有會議」。"
+    }
+  },
+  {
+    "id": "f8dd551777",
+    "date": "2026-12-29",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 4,
+    "next_review_date": "2027-01-28",
+    "jp_sentence": "毎朝、新聞を読みます。",
+    "jp_reading": "まいあさ、しんぶんをよみます。",
+    "en_sentence": "I read the newspaper every morning.",
+    "en_ipa": "/aɪ riːd ðə ˈnjuːzpeɪpər ˈevri ˈmɔːrnɪŋ/",
+    "zh_translation": "我每天早上讀報紙。",
+    "nuance_note": "這是一個描述日常習慣（Habitual action）的基礎句型，日文使用「～ます」形，英文則使用簡單現在式。",
+    "grammar_notes": [
+      "「毎朝」(maiasa) 表示頻率的時間副詞，通常放在句首，後方不需要接助詞「に」。",
+      "「新聞」(shinbun) 是受詞，後方接助詞「を」來表示動作的對象。",
+      "「読みます」(yomimasu) 是動詞「読む」的禮貌體（ます形）。"
+    ],
+    "vocabulary": [
+      {
+        "term": "毎朝",
+        "reading": "まいあさ",
+        "meaning": "每天早上"
+      },
+      {
+        "term": "新聞",
+        "reading": "しんぶん",
+        "meaning": "報紙"
+      },
+      {
+        "term": "読みます",
+        "reading": "よみます",
+        "meaning": "閱讀"
+      }
+    ],
+    "quiz": {
+      "question": "請選出正確的助詞填入括號中：毎朝、新聞（　）読みます。",
+      "options": [
+        "を",
+        "に",
+        "へ",
+        "で"
+      ],
+      "answer_index": 0,
+      "explanation": "「新聞」（報紙）是「読みます」（讀）這個動作的直接對象，在日文中受詞後方應使用助詞「を」。"
+    }
+  },
+  {
     "id": "f38ecdcd8f",
     "date": "2026-12-27",
     "slot": 3,

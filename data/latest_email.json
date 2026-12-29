@@ -1,36 +1,36 @@
 {
-  "subject": "[每日英日文] 2026-12-27｜3 句精選｜Daily Life & Work",
-  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=c70b5fe615",
+  "subject": "[每日英日文] 2026-12-29｜3 句精選｜Daily Life & Work",
+  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f8dd551777",
   "items": [
     {
       "slot": 1,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=c70b5fe615",
-      "jp_sentence": "レポートを書きます。",
-      "jp_reading": "レポートをかきます。",
-      "en_sentence": "I write a report.",
-      "zh_translation": "我寫報告。",
-      "nuance_note": "這是一個基礎的「主詞-賓語-動詞」結構。在職場中，「レポート」(Report) 是最常用的外來語之一。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f8dd551777",
+      "jp_sentence": "毎朝、新聞を読みます。",
+      "jp_reading": "まいあさ、しんぶんをよみます。",
+      "en_sentence": "I read the newspaper every morning.",
+      "zh_translation": "我每天早上讀報紙。",
+      "nuance_note": "這是一個描述日常習慣（Habitual action）的基礎句型，日文使用「～ます」形，英文則使用簡單現在式。"
     },
     {
       "slot": 2,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=833f9b37c7",
-      "jp_sentence": "朝、パンを食べます。",
-      "jp_reading": "あさ、パンをたべます。",
-      "en_sentence": "I eat bread in the morning.",
-      "zh_translation": "我在早上吃麵包。",
-      "nuance_note": "這是一個描述日常習慣的基礎句型。日文中的「パン」是外來語，源自葡萄牙語。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=72a0a571e4",
+      "jp_sentence": "午後、会議があります。",
+      "jp_reading": "ごご、かいぎが あります。",
+      "en_sentence": "I have a meeting in the afternoon.",
+      "zh_translation": "下午有會議。",
+      "nuance_note": "使用基礎的「～があります」句型來表達工作上的行程安排，這在商務日常中非常實用。"
     },
     {
       "slot": 3,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f38ecdcd8f",
-      "jp_sentence": "十二時に休みます。",
-      "jp_reading": "じゅうにじにやすみます。",
-      "en_sentence": "I take a break at noon.",
-      "zh_translation": "我在十二點休息。",
-      "nuance_note": "這是一個基礎的日常或職場短句，強調在特定時間點進行固定的動作。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=927ad6f04e",
+      "jp_sentence": "コンビニでサンドイッチを買います。",
+      "jp_reading": "こんびにで さんどいっちを かいます。",
+      "en_sentence": "I buy a sandwich at the convenience store.",
+      "zh_translation": "我在便利商店買三明治。",
+      "nuance_note": "這個句子展示了如何描述日常的購買行為，並練習使用日文中的場所助詞「で」。"
     }
   ]
 }
