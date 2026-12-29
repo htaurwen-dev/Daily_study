@@ -1,5 +1,156 @@
 [
   {
+    "id": "0a3661b6b4",
+    "date": "2026-12-29",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 5,
+    "next_review_date": "Mastered",
+    "jp_sentence": "駅で友達に会います。",
+    "jp_reading": "えきでともだちにあいます。",
+    "en_sentence": "I meet a friend at the station.",
+    "en_ipa": "/aɪ miːt ə frɛnd æt ðə ˈsteɪʃən/",
+    "zh_translation": "我在車站和朋友見面。",
+    "nuance_note": "這句話描述的是日常生活中在特定地點與人會合或見面的簡單動作。",
+    "grammar_notes": [
+      "「地點 + で」表示動作進行的具體場所。",
+      "「對象 + に」與動詞「会います」連用，表示與某人見面。",
+      "動詞「ます形」在這裡用於描述規律性的日常行為或將要發生的動作。"
+    ],
+    "vocabulary": [
+      {
+        "term": "駅",
+        "reading": "えき",
+        "meaning": "車站"
+      },
+      {
+        "term": "友達",
+        "reading": "ともだち",
+        "meaning": "朋友"
+      },
+      {
+        "term": "会います",
+        "reading": "あいます",
+        "meaning": "見面"
+      }
+    ],
+    "quiz": {
+      "question": "請選出空格中正確的助詞：駅（　）友達に会います。",
+      "options": [
+        "を",
+        "に",
+        "で",
+        "へ"
+      ],
+      "answer_index": 2,
+      "explanation": "在日文中，表示「在某個地點執行動作」時，該地點名詞後應使用助詞「で」。"
+    }
+  },
+  {
+    "id": "f683c614a8",
+    "date": "2026-12-29",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 5,
+    "next_review_date": "Mastered",
+    "lesson_number": 2,
+    "jp_sentence": "部屋で音楽を聞きます。",
+    "jp_reading": "へやでおんがくをききます。",
+    "en_sentence": "I listen to music in my room.",
+    "en_ipa": "/aɪ ˈlɪsən tu ˈmjuːzɪk ɪn maɪ ruːm/",
+    "zh_translation": "我在房間聽音樂。",
+    "nuance_note": "這是一個描述日常休閒活動的基礎句型，強調動作發生的地點與對象。",
+    "grammar_notes": [
+      "「場所 + で」：助詞「で」在此表示動作進行的場所（在房間）。",
+      "「名詞 + を」：助詞「を」用來接續動詞，標示動作的直接對象（聽音樂）。",
+      "「ます形」：表示現在的習慣或未來的動作，語氣禮貌。"
+    ],
+    "vocabulary": [
+      {
+        "term": "部屋",
+        "reading": "へや",
+        "meaning": "房間"
+      },
+      {
+        "term": "音楽",
+        "reading": "おんがく",
+        "meaning": "音樂"
+      },
+      {
+        "term": "聞きます",
+        "reading": "ききます",
+        "meaning": "聽"
+      }
+    ],
+    "quiz": {
+      "question": "請選出句中表示「在房間」的正確日文表達：",
+      "options": [
+        "部屋に",
+        "部屋を",
+        "部屋で",
+        "部屋へ"
+      ],
+      "answer_index": 2,
+      "explanation": "在日文中，表示「動作發生的場所」要選用助詞「で」。「に」通常用於存在位置或目的地。"
+    }
+  },
+  {
+    "id": "310712d860",
+    "date": "2026-12-29",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 5,
+    "next_review_date": "Mastered",
+    "jp_sentence": "スーパーで卵を買います。",
+    "jp_reading": "スーパーでたまごをかいます。",
+    "en_sentence": "I buy eggs at the supermarket.",
+    "en_ipa": "/aɪ baɪ ɛɡz æt ðə ˈsupərˌmɑrkɪt/",
+    "zh_translation": "我在超市買雞蛋。",
+    "nuance_note": "這是一個描述日常購物習慣的簡單陳述句，使用了基礎的動詞和助詞。",
+    "grammar_notes": [
+      "「場所 + で」：表示動作進行的場所（在某地做某事）。",
+      "「名詞 + を」：用於標示動詞的直接對象（受詞）。",
+      "「買います」：是動詞「買う」的禮貌形（ます形）。"
+    ],
+    "vocabulary": [
+      {
+        "term": "スーパー",
+        "reading": "すーぱー",
+        "meaning": "超市"
+      },
+      {
+        "term": "卵",
+        "reading": "たまご",
+        "meaning": "雞蛋"
+      },
+      {
+        "term": "買います",
+        "reading": "かいます",
+        "meaning": "買"
+      }
+    ],
+    "quiz": {
+      "question": "日文中要表達「在超市購買」時，超市後面應該加哪一個助詞？",
+      "options": [
+        "を",
+        "に",
+        "で",
+        "へ"
+      ],
+      "answer_index": 2,
+      "explanation": "在日文中，表示「動作發生的場所」時，必須使用助詞「で」。例如：スーパーで買います。"
+    }
+  },
+  {
     "id": "927ad6f04e",
     "date": "2026-12-29",
     "slot": 3,
