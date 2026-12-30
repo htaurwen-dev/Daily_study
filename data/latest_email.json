@@ -1,36 +1,36 @@
 {
-  "subject": "[每日英日文] 2026-12-30｜3 句精選｜Daily Life & Work",
-  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=4d7b809d4c",
+  "subject": "[每日英日文] 2026-12-31｜3 句精選｜Daily Life & Work",
+  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=ce40ff9025",
   "items": [
     {
       "slot": 1,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=4d7b809d4c",
-      "jp_sentence": "事務所で電話をかけます。",
-      "jp_reading": "じむしょで でんわを かけます。",
-      "en_sentence": "I make a phone call at the office.",
-      "zh_translation": "我在辦公室打電話。",
-      "nuance_note": "這是一個基礎的職場動作描述，重點在於特定地點與特定動詞的搭配。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=ce40ff9025",
+      "jp_sentence": "八時に会社へ行きます。",
+      "jp_reading": "はちじに かいしゃへ いきます。",
+      "en_sentence": "I go to the office at eight o'clock.",
+      "zh_translation": "我在八點去公司。",
+      "nuance_note": "這是一個描述日常習慣與通勤的標準句型。日文使用「に」標記時間點，英文則使用介系詞「at」。"
     },
     {
       "slot": 2,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=03dffd3dae",
-      "jp_sentence": "うちで映画を見ます。",
-      "jp_reading": "うちでえいがをみます。",
-      "en_sentence": "I watch a movie at home.",
-      "zh_translation": "我在家看電影。",
-      "nuance_note": "這是一個描述日常生活習慣的簡單句子。日文中，動作發生的地點後接助詞「で」。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=46dbffe67a",
+      "jp_sentence": "事務所でコンピューターを使います。",
+      "jp_reading": "じむしょでこんぴゅーたーをつかいます。",
+      "en_sentence": "I use a computer at the office.",
+      "zh_translation": "我在辦公室使用電腦。",
+      "nuance_note": "這句話用於描述辦公室內的基本工作行為。日語動詞「使います」對應英語的「use」，「事務所」則是指辦公場所。"
     },
     {
       "slot": 3,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=3ac844f24d",
-      "jp_sentence": "公園で写真を撮ります。",
-      "jp_reading": "こうえんで しゃしんを とります。",
-      "en_sentence": "I take a photo at the park.",
-      "zh_translation": "我在公園拍照。",
-      "nuance_note": "這是一個描述日常休閒活動的高頻句子，展示了地點助詞與動作對象的基礎用法。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f7dd6b37f0",
+      "jp_sentence": "喫茶店でコーヒーを飲みます。",
+      "jp_reading": "きっさてんでコーヒーをのみます。",
+      "en_sentence": "I drink coffee at a cafe.",
+      "zh_translation": "我在咖啡店喝咖啡。",
+      "nuance_note": "描述日常生活中的規律動作，使用「場所 + で」強調動作進行的地點。"
     }
   ]
 }

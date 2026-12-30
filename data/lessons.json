@@ -1,5 +1,171 @@
 [
   {
+    "id": "f7dd6b37f0",
+    "date": "2026-12-31",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 7,
+    "next_review_date": "Mastered",
+    "lesson_number": 3,
+    "jp_sentence": "喫茶店でコーヒーを飲みます。",
+    "jp_reading": "きっさてんでコーヒーをのみます。",
+    "en_sentence": "I drink coffee at a cafe.",
+    "en_ipa": "/aɪ drɪŋk ˈkɒfi æt ə ˈkæfeɪ/",
+    "zh_translation": "我在咖啡店喝咖啡。",
+    "nuance_note": "描述日常生活中的規律動作，使用「場所 + で」強調動作進行的地點。",
+    "grammar_notes": [
+      "「で」助詞：表示動作進行的場所，相當於英文的 'at' 或 'in'。",
+      "「を」助詞：表示賓語（受詞），用於標記動作的對象。",
+      "「飲みます」：動詞「飲む」的禮貌體（ます形）。"
+    ],
+    "vocabulary": [
+      {
+        "term": "喫茶店",
+        "reading": "きっさてん",
+        "meaning": "咖啡店（較具傳統感）"
+      },
+      {
+        "term": "コーヒー",
+        "reading": "コーヒー",
+        "meaning": "咖啡"
+      },
+      {
+        "term": "飲みます",
+        "reading": "のみます",
+        "meaning": "喝"
+      }
+    ],
+    "quiz": {
+      "question": "「我在咖啡店喝咖啡」的日文讀音為何？",
+      "options": [
+        "きっさてんで コーヒーを のみます",
+        "きっさてんで コーヒーを たべます",
+        "ぎんこうで コーヒーを のみます",
+        "きっさてんに コーヒーを のみます"
+      ],
+      "answer_index": 0,
+      "explanation": "正確選項為「きっさてんで コーヒーを のみます」。選項2的動詞是「吃」；選項3的場所是「銀行」；選項4使用的助詞「に」不適合表示動作發生的地點。"
+    }
+  },
+  {
+    "id": "46dbffe67a",
+    "date": "2026-12-31",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 7,
+    "next_review_date": "Mastered",
+    "jp_sentence": "事務所でコンピューターを使います。",
+    "jp_reading": "じむしょでこんぴゅーたーをつかいます。",
+    "en_sentence": "I use a computer at the office.",
+    "en_ipa": "/aɪ juːz ə kəmˈpjuːtər æt ðə ˈɔːfɪs/",
+    "zh_translation": "我在辦公室使用電腦。",
+    "nuance_note": "這句話用於描述辦公室內的基本工作行為。日語動詞「使います」對應英語的「use」，「事務所」則是指辦公場所。",
+    "grammar_notes": [
+      "使用助詞「で」來標示動作進行的場所（事務所）。",
+      "「コンピューター」為外來語，來自英語的 Computer。",
+      "「使います」是動詞「使う」的ます形，表示當下的習慣或一般的狀態。"
+    ],
+    "vocabulary": [
+      {
+        "term": "事務所",
+        "reading": "じむしょ",
+        "meaning": "辦公室"
+      },
+      {
+        "term": "コンピューター",
+        "reading": "こんぴゅーたー",
+        "meaning": "電腦"
+      },
+      {
+        "term": "使います",
+        "reading": "つかいます",
+        "meaning": "使用"
+      },
+      {
+        "term": "Office",
+        "reading": null,
+        "meaning": "辦公室"
+      }
+    ],
+    "quiz": {
+      "question": "請選出「使用電腦」中「使用」的日文動詞：",
+      "options": [
+        "読みます",
+        "使います",
+        "行きます",
+        "買います"
+      ],
+      "answer_index": 1,
+      "explanation": "「使います」(tsukaimasu) 意為「使用」。其他選項分別是：読みます (閱讀)、行きます (去)、買います (買)。"
+    }
+  },
+  {
+    "id": "ce40ff9025",
+    "date": "2026-12-31",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Daily Life & Work",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 7,
+    "next_review_date": "Mastered",
+    "lesson_number": 1,
+    "total_lessons": 3,
+    "jp_level": "N5",
+    "en_level": "A2",
+    "jp_sentence": "八時に会社へ行きます。",
+    "jp_reading": "はちじに かいしゃへ いきます。",
+    "en_sentence": "I go to the office at eight o'clock.",
+    "en_ipa": "/aɪ ɡoʊ tuː ðə ˈɔːfɪs æt eɪt əˈklɒk/",
+    "zh_translation": "我在八點去公司。",
+    "nuance_note": "這是一個描述日常習慣與通勤的標準句型。日文使用「に」標記時間點，英文則使用介系詞「at」。",
+    "grammar_notes": [
+      "「数字 + 時」用於表示具體的時間（小時）。",
+      "助詞「に」接在時間名詞後，表示動作發生的特定時刻。",
+      "助詞「へ」接在目的地名詞後，讀音為 'e'，表示移動的方向。",
+      "英文 Simple Present (現在簡單式) 用於描述例行公事或規律習慣。"
+    ],
+    "vocabulary": [
+      {
+        "term": "八時",
+        "reading": "はちじ",
+        "meaning": "八點"
+      },
+      {
+        "term": "会社",
+        "reading": "かいしゃ",
+        "meaning": "公司"
+      },
+      {
+        "term": "行きます",
+        "reading": "いきます",
+        "meaning": "去"
+      },
+      {
+        "term": "Office",
+        "reading": "n/a",
+        "meaning": "辦公室/公司"
+      }
+    ],
+    "quiz": {
+      "question": "請選擇正確的助詞組合：九時( )學校( )行きます。",
+      "options": [
+        "に / へ",
+        "を / を",
+        "で / に",
+        "は / を"
+      ],
+      "answer_index": 0,
+      "explanation": "在具體的時間點（九時）後應使用「に」，在移動的目的地（學校）後應使用表示方向的「へ」。"
+    }
+  },
+  {
     "id": "3ac844f24d",
     "date": "2026-12-30",
     "slot": 3,
