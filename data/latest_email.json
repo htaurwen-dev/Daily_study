@@ -1,36 +1,36 @@
 {
-  "subject": "[每日英日文] 2026-12-31｜3 句精選｜Daily Life & Work",
-  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=ce40ff9025",
+  "subject": "[每日英日文] 2027-01-01｜3 句精選｜Travel & Transit",
+  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=eaf224a34f",
   "items": [
     {
       "slot": 1,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=ce40ff9025",
-      "jp_sentence": "八時に会社へ行きます。",
-      "jp_reading": "はちじに かいしゃへ いきます。",
-      "en_sentence": "I go to the office at eight o'clock.",
-      "zh_translation": "我在八點去公司。",
-      "nuance_note": "這是一個描述日常習慣與通勤的標準句型。日文使用「に」標記時間點，英文則使用介系詞「at」。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=eaf224a34f",
+      "jp_sentence": "バスで空港へ行きます。",
+      "jp_reading": "バスでくうこうへいきます。",
+      "en_sentence": "I go to the airport by bus.",
+      "zh_translation": "我搭巴士去機場。",
+      "nuance_note": "這句話展示了移動的基本句型，使用了表示交通手段的助詞「で」以及表示方向的助詞「へ」。這是旅行中非常實用的核心短句。"
     },
     {
       "slot": 2,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=46dbffe67a",
-      "jp_sentence": "事務所でコンピューターを使います。",
-      "jp_reading": "じむしょでこんぴゅーたーをつかいます。",
-      "en_sentence": "I use a computer at the office.",
-      "zh_translation": "我在辦公室使用電腦。",
-      "nuance_note": "這句話用於描述辦公室內的基本工作行為。日語動詞「使います」對應英語的「use」，「事務所」則是指辦公場所。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=cc2a8f965e",
+      "jp_sentence": "電車で京都へ行きます。",
+      "jp_reading": "でんしゃできょうとへいきます。",
+      "en_sentence": "I go to Kyoto by train.",
+      "zh_translation": "我搭電車去京都。",
+      "nuance_note": "這是一個基礎的移動句型，展示了如何使用助詞「で」表示交通方式以及「へ」表示目的地。在英文中，表示搭乘某種交通工具通常使用「by + 交通工具」。"
     },
     {
       "slot": 3,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=f7dd6b37f0",
-      "jp_sentence": "喫茶店でコーヒーを飲みます。",
-      "jp_reading": "きっさてんでコーヒーをのみます。",
-      "en_sentence": "I drink coffee at a cafe.",
-      "zh_translation": "我在咖啡店喝咖啡。",
-      "nuance_note": "描述日常生活中的規律動作，使用「場所 + で」強調動作進行的地點。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=c654489614",
+      "jp_sentence": "タクシーでホテルへ行きます。",
+      "jp_reading": "タクシーでホテルへいきます。",
+      "en_sentence": "I go to the hotel by taxi.",
+      "zh_translation": "我搭計程車去飯店。",
+      "nuance_note": "這是一個基礎的交通表達方式。使用「で」來強調搭乘的工具，使用「へ」來指向目的地。"
     }
   ]
 }

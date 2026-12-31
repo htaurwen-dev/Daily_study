@@ -1,5 +1,176 @@
 [
   {
+    "id": "c654489614",
+    "date": "2027-01-01",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Travel & Transit",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 8,
+    "next_review_date": "Mastered",
+    "lesson_number": 3,
+    "jp_level": "N5",
+    "en_level": "A2",
+    "jp_sentence": "タクシーでホテルへ行きます。",
+    "jp_reading": "タクシーでホテルへいきます。",
+    "en_sentence": "I go to the hotel by taxi.",
+    "en_ipa": "/aɪ ɡoʊ tu ðə hoʊˈtɛl baɪ ˈtæksi/",
+    "zh_translation": "我搭計程車去飯店。",
+    "nuance_note": "這是一個基礎的交通表達方式。使用「で」來強調搭乘的工具，使用「へ」來指向目的地。",
+    "grammar_notes": [
+      "交通工具 + で：表示手段或工具（搭乘...）",
+      "地點 + へ + 行きます：表示前往某個目的地",
+      "片假名單字：タクシー (Taxi) 與 ホテル (Hotel) 為常見的旅遊外來語"
+    ],
+    "vocabulary": [
+      {
+        "term": "タクシー",
+        "reading": "タクシー",
+        "meaning": "計程車"
+      },
+      {
+        "term": "ホテル",
+        "reading": "ホテル",
+        "meaning": "飯店"
+      },
+      {
+        "term": "行きます",
+        "reading": "いきます",
+        "meaning": "去"
+      },
+      {
+        "term": "で",
+        "reading": "で",
+        "meaning": "助詞（表示手段/方式）"
+      }
+    ],
+    "quiz": {
+      "question": "「搭腳踏車去車站」的日文該如何表達？",
+      "options": [
+        "自転車で駅へ行きます。",
+        "タクシーで駅へ行きます。",
+        "自転車でホテルへ行きます。",
+        "バスで駅へ行きます。"
+      ],
+      "answer_index": 0,
+      "explanation": "「自転車 (じてんしゃ)」是腳踏車，「駅 (えき)」是車站。因此正確句子是「自転車で駅へ行きます」。"
+    }
+  },
+  {
+    "id": "cc2a8f965e",
+    "date": "2027-01-01",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Travel & Transit",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 8,
+    "next_review_date": "Mastered",
+    "jp_sentence": "電車で京都へ行きます。",
+    "jp_reading": "でんしゃできょうとへいきます。",
+    "en_sentence": "I go to Kyoto by train.",
+    "en_ipa": "/aɪ ɡoʊ tuː kioʊtoʊ baɪ treɪn/",
+    "zh_translation": "我搭電車去京都。",
+    "nuance_note": "這是一個基礎的移動句型，展示了如何使用助詞「で」表示交通方式以及「へ」表示目的地。在英文中，表示搭乘某種交通工具通常使用「by + 交通工具」。",
+    "grammar_notes": [
+      "「名詞（交通工具）+ で」：表示移動的手段或工具。",
+      "「名詞（地點）+ へ」：助詞在此唸作 'e'，表示移動的方向或目的地。",
+      "「行きます」：日語 N5 核心動詞，意為『去』。"
+    ],
+    "vocabulary": [
+      {
+        "term": "電車",
+        "reading": "でんしゃ",
+        "meaning": "電車/火車"
+      },
+      {
+        "term": "京都",
+        "reading": "きょうと",
+        "meaning": "京都"
+      },
+      {
+        "term": "行きます",
+        "reading": "いきます",
+        "meaning": "去"
+      },
+      {
+        "term": "で",
+        "reading": "で",
+        "meaning": "（助詞）以、用、搭乘"
+      }
+    ],
+    "quiz": {
+      "question": "請選出正確的助詞填入空格：新幹線（しんかんせん）＿ 東京へ行きます。",
+      "options": [
+        "を",
+        "で",
+        "が",
+        "に"
+      ],
+      "answer_index": 1,
+      "explanation": "表示搭乘某種交通工具（如：新幹線）時，應使用助詞「で」。"
+    }
+  },
+  {
+    "id": "eaf224a34f",
+    "date": "2027-01-01",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Travel & Transit",
+    "is_saturday_review": false,
+    "status": "Pending",
+    "review_count": 8,
+    "next_review_date": "Mastered",
+    "lesson_number": 1,
+    "jp_level": "N5",
+    "en_level": "A2",
+    "jp_sentence": "バスで空港へ行きます。",
+    "jp_reading": "バスでくうこうへいきます。",
+    "en_sentence": "I go to the airport by bus.",
+    "en_ipa": "/aɪ ɡoʊ tuː ði ˈɛərˌpɔːrt baɪ bʌs/",
+    "zh_translation": "我搭巴士去機場。",
+    "nuance_note": "這句話展示了移動的基本句型，使用了表示交通手段的助詞「で」以及表示方向的助詞「へ」。這是旅行中非常實用的核心短句。",
+    "grammar_notes": [
+      "助詞「で」：接在交通工具後，表示「使用該工具」或「搭乘」。",
+      "助詞「へ」：接在場所名詞後，表示「移動的方向」，讀作「e」。",
+      "動詞「行きます」：表示「去」，是 N5 最基礎的移動動詞。"
+    ],
+    "vocabulary": [
+      {
+        "term": "バス",
+        "reading": "basu",
+        "meaning": "巴士/公車"
+      },
+      {
+        "term": "空港",
+        "reading": "くうこう",
+        "meaning": "機場"
+      },
+      {
+        "term": "行きます",
+        "reading": "いきます",
+        "meaning": "去"
+      },
+      {
+        "term": "で",
+        "reading": "de",
+        "meaning": "用/搭乘（助詞）"
+      }
+    ],
+    "quiz": {
+      "question": "請選出「搭電車去車站」的正確日文句子：",
+      "options": [
+        "バスで空港へ行きます。",
+        "電車で駅へ行きます。",
+        "タクシーで駅へ行きます。",
+        "電車で空港へ行きます。"
+      ],
+      "answer_index": 1,
+      "explanation": "「電車 (でんしゃ)」是電車，「駅 (えき)」是車站。使用「交通工具 + で」表示手段，故答案為「電車で駅へ行きます」。"
+    }
+  },
+  {
     "id": "f7dd6b37f0",
     "date": "2026-12-31",
     "slot": 3,
