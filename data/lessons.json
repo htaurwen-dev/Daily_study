@@ -1,5 +1,148 @@
 [
   {
+    "id": "689adb3954",
+    "date": "2027-01-02",
+    "slot": 3,
+    "total_slots": 3,
+    "topic": "Travel & Transit",
+    "is_saturday_review": true,
+    "status": "Pending",
+    "review_count": 9,
+    "next_review_date": "Mastered",
+    "jp_sentence": "念のため、締切を確認させてください。",
+    "jp_reading": "ねんのため、しめきりをかくにんさせてください。",
+    "en_sentence": "Just to be safe, could I double-check the deadline?",
+    "en_ipa": "/dʒʌst tuː bi seɪf kʊd aɪ ˈdʌbəl tʃɛk ðə ˈdɛdˌlaɪn/",
+    "zh_translation": "為了保險起見，讓我再確認一下截止時間。",
+    "nuance_note": "「念のため」對應口語 Just to be safe / Just in case。",
+    "grammar_notes": [
+      "第 3/3 句重點：依情境搭配對應語氣與助詞。"
+    ],
+    "vocabulary": [
+      {
+        "term": "確認",
+        "reading": "かくにん",
+        "meaning": "確認"
+      },
+      {
+        "term": "double-check",
+        "reading": "/ˌdʌbəl ˈtʃɛk/",
+        "meaning": "再三核對"
+      }
+    ],
+    "quiz": {
+      "question": "第 3 句「念のため、締切を確認させてください。」最貼近哪種語氣？",
+      "options": [
+        "A. 語氣生硬且已確定",
+        "B. 貼近情境的推測或確認",
+        "C. 拒絕合作",
+        "D. 已經取消"
+      ],
+      "answer_index": 1,
+      "explanation": "依例句語氣選擇最符合脈絡的選項。"
+    }
+  },
+  {
+    "id": "cf41a297c4",
+    "date": "2027-01-02",
+    "slot": 2,
+    "total_slots": 3,
+    "topic": "Travel & Transit",
+    "is_saturday_review": true,
+    "status": "Pending",
+    "review_count": 9,
+    "next_review_date": "Mastered",
+    "jp_sentence": "新幹線で大阪へ行きます。",
+    "jp_reading": "しんかんせんでおおさかへいきます。",
+    "en_sentence": "I am going to Osaka by bullet train.",
+    "en_ipa": "/aɪ æm ˈɡoʊɪŋ tu oʊˈsɑːkə baɪ ˈbʊlɪt treɪn/",
+    "zh_translation": "我搭乘新幹線去大阪。",
+    "nuance_note": "這是在日本旅遊中最常用的交通描述句型，強調使用的交通工具（で）與前進的方向（へ）。",
+    "grammar_notes": [
+      "助詞「で」在此表示交通工具、手段。",
+      "助詞「へ」表示移動的方向與目的地，發音讀作 'e'。",
+      "「行きます」是 N5 程度最核心的移動動詞。"
+    ],
+    "vocabulary": [
+      {
+        "term": "新幹線",
+        "reading": "しんかんせん",
+        "meaning": "新幹線"
+      },
+      {
+        "term": "大阪",
+        "reading": "おおさか",
+        "meaning": "大阪"
+      },
+      {
+        "term": "行きます",
+        "reading": "いきます",
+        "meaning": "去/前往"
+      }
+    ],
+    "quiz": {
+      "question": "要表示「搭乘什麼交通工具」時，應該使用哪一個日文助詞？",
+      "options": [
+        "で",
+        "を",
+        "に",
+        "へ"
+      ],
+      "answer_index": 0,
+      "explanation": "在表示使用某種手段、工具（如：交通工具、筷子、語言）時，日文通常會使用助詞「で」。"
+    }
+  },
+  {
+    "id": "7a059abe1c",
+    "date": "2027-01-02",
+    "slot": 1,
+    "total_slots": 3,
+    "topic": "Travel & Transit",
+    "is_saturday_review": true,
+    "status": "Pending",
+    "review_count": 9,
+    "next_review_date": "Mastered",
+    "jp_sentence": "ここで地下鉄に乗り換えます。",
+    "jp_reading": "ここ で ちかてつ に のりかえます。",
+    "en_sentence": "I transfer to the subway here.",
+    "en_ipa": "/aɪ ˈtrænsfɜːr tuː ðə ˈsʌbweɪ hɪər/",
+    "zh_translation": "我在這裡換乘地鐵。",
+    "nuance_note": "這句話結合了地點標示 (で) 與特定動作的目標 (に)，是旅遊時非常實用的轉乘表達方式。",
+    "grammar_notes": [
+      "「で」用於標示動作發生的地點（在這裡）。",
+      "「に」在此處與動詞「乗り換えます」連用，表示轉換後的目標交通工具。",
+      "「乗り換えます」是 N5 等級中描述交通行為的高頻核心動詞。"
+    ],
+    "vocabulary": [
+      {
+        "term": "ここ",
+        "reading": "koko",
+        "meaning": "這裡"
+      },
+      {
+        "term": "地下鉄",
+        "reading": "chikatetsu",
+        "meaning": "地鐵"
+      },
+      {
+        "term": "乗り換えます",
+        "reading": "norikaemasu",
+        "meaning": "換乘"
+      }
+    ],
+    "quiz": {
+      "question": "在日文句子「地下鉄（　）乗り換えます」中，括號內應填入哪個助詞？",
+      "options": [
+        "を",
+        "に",
+        "へ",
+        "が"
+      ],
+      "answer_index": 1,
+      "explanation": "當表示「換乘到某種交通工具」時，該交通工具之後應使用助詞「に」來表示動作的對象。"
+    }
+  },
+  {
     "id": "c654489614",
     "date": "2027-01-01",
     "slot": 3,

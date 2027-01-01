@@ -1,36 +1,36 @@
 {
-  "subject": "[每日英日文] 2027-01-01｜3 句精選｜Travel & Transit",
-  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=eaf224a34f",
+  "subject": "[每日英日文] 2027-01-02｜3 句精選｜Travel & Transit",
+  "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=7a059abe1c",
   "items": [
     {
       "slot": 1,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=eaf224a34f",
-      "jp_sentence": "バスで空港へ行きます。",
-      "jp_reading": "バスでくうこうへいきます。",
-      "en_sentence": "I go to the airport by bus.",
-      "zh_translation": "我搭巴士去機場。",
-      "nuance_note": "這句話展示了移動的基本句型，使用了表示交通手段的助詞「で」以及表示方向的助詞「へ」。這是旅行中非常實用的核心短句。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=7a059abe1c",
+      "jp_sentence": "ここで地下鉄に乗り換えます。",
+      "jp_reading": "ここ で ちかてつ に のりかえます。",
+      "en_sentence": "I transfer to the subway here.",
+      "zh_translation": "我在這裡換乘地鐵。",
+      "nuance_note": "這句話結合了地點標示 (で) 與特定動作的目標 (に)，是旅遊時非常實用的轉乘表達方式。"
     },
     {
       "slot": 2,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=cc2a8f965e",
-      "jp_sentence": "電車で京都へ行きます。",
-      "jp_reading": "でんしゃできょうとへいきます。",
-      "en_sentence": "I go to Kyoto by train.",
-      "zh_translation": "我搭電車去京都。",
-      "nuance_note": "這是一個基礎的移動句型，展示了如何使用助詞「で」表示交通方式以及「へ」表示目的地。在英文中，表示搭乘某種交通工具通常使用「by + 交通工具」。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=cf41a297c4",
+      "jp_sentence": "新幹線で大阪へ行きます。",
+      "jp_reading": "しんかんせんでおおさかへいきます。",
+      "en_sentence": "I am going to Osaka by bullet train.",
+      "zh_translation": "我搭乘新幹線去大阪。",
+      "nuance_note": "這是在日本旅遊中最常用的交通描述句型，強調使用的交通工具（で）與前進的方向（へ）。"
     },
     {
       "slot": 3,
       "total_slots": 3,
-      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=c654489614",
-      "jp_sentence": "タクシーでホテルへ行きます。",
-      "jp_reading": "タクシーでホテルへいきます。",
-      "en_sentence": "I go to the hotel by taxi.",
-      "zh_translation": "我搭計程車去飯店。",
-      "nuance_note": "這是一個基礎的交通表達方式。使用「で」來強調搭乘的工具，使用「へ」來指向目的地。"
+      "lesson_url": "[https://htaurwen-dev.github.io/Daily_study/](https://htaurwen-dev.github.io/Daily_study/)?lesson=689adb3954",
+      "jp_sentence": "念のため、締切を確認させてください。",
+      "jp_reading": "ねんのため、しめきりをかくにんさせてください。",
+      "en_sentence": "Just to be safe, could I double-check the deadline?",
+      "zh_translation": "為了保險起見，讓我再確認一下截止時間。",
+      "nuance_note": "「念のため」對應口語 Just to be safe / Just in case。"
     }
   ]
 }
